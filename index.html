@@ -15,6 +15,32 @@
 .main{margin-left:286px;width:calc(100% - 286px);min-width:0}.topbar{height:98px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}.top-title h2{font:800 19px 'Plus Jakarta Sans';margin:0 0 5px}.top-title span{font-size:12px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:17px}.admin-meta{text-align:right}.admin-meta b{display:block;font-size:13px}.admin-meta small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.mobile-menu{display:none;background:#eef4fb;border:0;border-radius:8px;padding:9px}
 .content{padding:34px 36px 50px;max-width:1700px;margin:auto}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1px}.welcome h1{font:800 27px 'Plus Jakarta Sans';margin:12px 0 8px}.welcome p{color:var(--muted);margin:0 0 26px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:27px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px;min-height:145px;box-shadow:var(--shadow)}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#8292a8}.stat-icon{width:41px;height:41px;border-radius:12px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:18px}.stat strong{font:800 29px 'Plus Jakarta Sans';display:block;margin:12px 0 4px;color:#26384e}.stat small{font-size:11px;color:#91a0b4}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}.panel-head{padding:20px 23px;border-bottom:1px solid #edf1f5;display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h3{font:700 16px 'Plus Jakarta Sans';margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{background:#f8fafc;color:#7e90a7;font-size:10px;text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:15px 22px}td{padding:14px 22px;border-top:1px solid #edf1f5;color:#43566d;font-size:12px}tbody tr:hover{background:#fbfdff}.empty{text-align:center;color:#9aa8b8;padding:35px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 22px}.toolbar input{max-width:300px}.toolbar select{width:auto;min-width:145px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}.page-heading h1{font:800 24px 'Plus Jakarta Sans';margin:0 0 6px}.page-heading p{margin:0;color:var(--muted);font-size:12px}.pill{display:inline-flex;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;background:#edf3fa;color:#55708e}.pill.green{background:#e7f8f1;color:#13835f}.pill.red{background:#fff0f0;color:#d84d4d}.pill.amber{background:#fff6e7;color:#b87a19}.actions{display:flex;gap:6px}.icon-btn{border:0;background:#eef4fb;color:#55708e;border-radius:7px;padding:7px 9px}.icon-btn.del{background:#fff0f0;color:#d84d4d}
 .modal-backdrop{position:fixed;inset:0;background:#0c203b80;z-index:60;display:grid;place-items:center;padding:20px}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 25px 80px #071d3555}.modal-head{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font:800 16px 'Plus Jakarta Sans'}.modal-body{padding:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.modal-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.toast{position:fixed;right:24px;bottom:24px;background:#173d68;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:100;max-width:360px}.toast.error{background:#b83f3f}.section-note{background:#edf5ff;border:1px solid #d8e9fb;color:#45627f;border-radius:10px;padding:13px 15px;font-size:12px;line-height:1.6;margin:0 22px 18px}.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.report-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.report-card h3{margin:0 0 8px;font:700 15px 'Plus Jakarta Sans'}.report-card p{color:var(--muted);font-size:12px;line-height:1.6}.qr-area{text-align:center;padding:25px}.qr-area canvas,.qr-area img{margin:15px auto;display:block}.muted{color:var(--muted)}.footer-note{font-size:11px;color:#9aa8b8;text-align:center;padding:15px}
+.qrverify-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}
+.qrverify-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.qrverify-card h3{font:800 15px 'Plus Jakarta Sans';margin:0 0 8px;color:#203b5a}
+.qrverify-card p{font-size:12px;color:var(--muted);line-height:1.65}
+.qr-reader{width:100%;min-height:260px;border:1px dashed #cbd9e8;border-radius:12px;overflow:hidden;background:#f8fbff;display:grid;place-items:center;margin:14px 0}
+.qr-reader video{width:100%!important;max-height:360px;object-fit:cover}
+.qr-manual{width:100%;min-height:105px;border:1px solid var(--line);border-radius:9px;padding:12px;resize:vertical}
+.qr-result{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:18px;background:#fbfdff}
+.qr-result.ok{border-color:#b8e6d5;background:#f2fbf7}
+.qr-result.warn{border-color:#f0d4a6;background:#fffaf1}
+.qr-result h4{margin:0 0 12px;font:800 14px 'Plus Jakarta Sans'}
+.qr-data{display:grid;grid-template-columns:150px 1fr;gap:9px 12px;font-size:12px}
+.qr-data span:nth-child(odd){color:var(--muted)}
+.qr-action-row{display:flex;gap:9px;flex-wrap:wrap}
+@media(max-width:850px){.qrverify-grid{grid-template-columns:1fr}.qr-data{grid-template-columns:120px 1fr}}
+.reminder-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.reminder-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow)}
+.reminder-stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+.reminder-stat strong{display:block;font:800 25px 'Plus Jakarta Sans';color:#183b60}
+.reminder-stat small{font-size:10px;color:var(--muted)}
+.reminder-stat.overdue strong{color:#c33b42}
+.reminder-stat.today strong{color:#bd771d}
+.reminder-stat.soon strong{color:#2878ba}
+.reminder-note{border:1px solid #f0d9ac;background:#fffaf1;border-radius:10px;padding:12px 14px;color:#77521b;font-size:12px;line-height:1.6;margin:14px 0}
+@media(max-width:900px){.reminder-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.action-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.action-row a{text-decoration:none;white-space:nowrap}
 @media(max-width:1100px){.sidebar{width:250px}.main{margin-left:250px;width:calc(100% - 250px)}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:28px 24px}}
 @media(max-width:720px){.sidebar{transform:translateX(-100%);width:286px}.sidebar.open{transform:translateX(0);box-shadow:15px 0 40px #071d3540}.main{margin-left:0;width:100%}.topbar{height:76px;padding:0 16px;gap:12px}.mobile-menu{display:block}.top-title h2{font-size:16px}.top-title span{display:none}.admin-meta{display:none}.content{padding:24px 15px}.welcome h1{font-size:22px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:16px;min-height:130px}.stat strong{font-size:24px}.page-heading{align-items:flex-start;flex-direction:column}.report-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.brand{height:85px}.side-foot{padding:13px 20px}}
 
@@ -311,6 +337,8 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif}
           <button data-page="members"><span>♙</span>Data Anggota</button>
           <button data-page="loans"><span>⇄</span>Peminjaman</button>
           <button data-page="returns"><span>↩</span>Pengembalian</button>
+          <button data-page="qrverify"><span>▣</span>Verifikasi QR Transaksi</button>
+          <button data-page="reminders"><span>◷</span>Pengingat Pengembalian</button>
           <button data-page="fines"><span>₨</span>Denda</button>
         </div>
       </div>
@@ -379,7 +407,7 @@ window.addEventListener("unhandledrejection", function (event) {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, getDoc, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 /* ===================== KONFIGURASI FIREBASE =====================
    Ganti nilai di bawah dengan konfigurasi Web App dari Firebase Console.
@@ -468,7 +496,7 @@ const collections = {
  fines:{title:"Denda",sub:"Pantau dan kelola pembayaran denda",fields:[["fineCode","Kode Denda","text",true],["loanCode","Kode Peminjaman","text"],["memberName","Nama Anggota","text",true],["amount","Jumlah Denda (Rp)","number",true],["status","Status Pembayaran","select",true,["belum_lunas","lunas"]],["paidDate","Tanggal Pembayaran","date"]]}
 };
 const pageMeta={
- dashboard:["Dashboard","Ringkasan aktivitas perpustakaan"],books:["Data Buku","Kelola koleksi buku"],addbook:["Tambah Buku","Tambahkan judul buku baru"],categories:["Kategori","Kelola kategori koleksi"],authors:["Penulis","Kelola data penulis"],publishers:["Penerbit","Kelola data penerbit"],copies:["Data Eksemplar","Kelola inventaris fisik"],barcode:["Barcode / QR Code","Buat kode identifikasi eksemplar"],conditions:["Kondisi Buku","Pantau kondisi inventaris"],members:["Data Anggota","Kelola anggota perpustakaan"],loans:["Peminjaman","Kelola transaksi peminjaman"],returns:["Pengembalian","Kelola transaksi pengembalian"],fines:["Denda","Kelola denda anggota"],reports:["Laporan","Rekapitulasi data perpustakaan"],settings:["Pengaturan","Konfigurasi sistem perpustakaan"]
+ dashboard:["Dashboard","Ringkasan aktivitas perpustakaan"],books:["Data Buku","Kelola koleksi buku"],addbook:["Tambah Buku","Tambahkan judul buku baru"],categories:["Kategori","Kelola kategori koleksi"],authors:["Penulis","Kelola data penulis"],publishers:["Penerbit","Kelola data penerbit"],copies:["Data Eksemplar","Kelola inventaris fisik"],barcode:["Barcode / QR Code","Buat kode identifikasi eksemplar"],conditions:["Kondisi Buku","Pantau kondisi inventaris"],members:["Data Anggota","Kelola anggota perpustakaan"],loans:["Peminjaman","Kelola transaksi peminjaman"],returns:["Pengembalian","Kelola transaksi pengembalian"],qrverify:["Verifikasi QR Transaksi","Periksa data transaksi melalui Firebase"],reminders:["Pengingat Pengembalian","Pantau buku yang mendekati atau melewati batas pengembalian"],fines:["Denda","Kelola denda anggota"],reports:["Laporan","Rekapitulasi data perpustakaan"],settings:["Pengaturan","Konfigurasi sistem perpustakaan"]
 };
 let currentPage="dashboard",cache={},activeUser=null,modalEditing=null;
 
@@ -476,7 +504,7 @@ function toast(msg,error=false){const root=$("#toastRoot");root.innerHTML=`<div 
 function fmtStatus(s){const x=String(s||"-");let cl=["tersedia","aktif","lunas","dikembalikan","Baik"].includes(x)?"green":["terlambat","belum_lunas","nonaktif","Rusak Berat","hilang"].includes(x)?"red":["dipinjam","Rusak Ringan","perbaikan"].includes(x)?"amber":"";return `<span class="pill ${cl}">${esc(x.replaceAll("_"," "))}</span>`}
 async function getRows(name,force=false){if(cache[name]&&!force)return cache[name];const snap=await getDocs(collection(db,name));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));cache[name]=rows;return rows}
 function invalidate(...names){names.forEach(n=>delete cache[n])}
-function navTo(page){currentPage=page;document.querySelectorAll(".nav-group").forEach(g=>g.classList.remove("open"));$("#nav").querySelectorAll("button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const m=pageMeta[page]||["Dashboard",""];$("#topTitle").textContent=m[0];$("#topSubtitle").textContent=m[1];renderPage().catch(e=>toast(e.message,true))}
+function navTo(page){if(currentPage==="qrverify"&&page!=="qrverify")stopQRScanner();currentPage=page;document.querySelectorAll(".nav-group").forEach(g=>g.classList.remove("open"));$("#nav").querySelectorAll("button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const m=pageMeta[page]||["Dashboard",""];$("#topTitle").textContent=m[0];$("#topSubtitle").textContent=m[1];renderPage().catch(e=>toast(e.message,true))}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)navTo(b.dataset.page)});
 $("#nav").addEventListener("click",e=>{const trigger=e.target.closest(".nav-trigger");if(trigger){const group=trigger.closest(".nav-group");document.querySelectorAll(".nav-group").forEach(g=>{if(g!==group)g.classList.remove("open")});group.classList.toggle("open");}});
 document.addEventListener("click",e=>{if(!e.target.closest(".nav-group"))document.querySelectorAll(".nav-group").forEach(g=>g.classList.remove("open"));});
@@ -489,6 +517,8 @@ async function renderPage(){
  if(currentPage==="barcode"){await renderBarcode(root);return}
  if(currentPage==="loans"){await renderLoanPage(root);return}
  if(currentPage==="returns"){await renderReturnPage(root);return}
+ if(currentPage==="qrverify"){await renderQRVerifyPage(root);return}
+ if(currentPage==="reminders"){await renderRemindersPage(root);return}
  if(currentPage==="fines"){await renderFinePage(root);return}
  if(currentPage==="conditions"){await renderConditions(root);return}
  if(currentPage==="reports"){await renderReports(root);return}
@@ -553,7 +583,7 @@ async function renderCollectionPage(root,page){
  const cfg=collections[page];if(!cfg){root.innerHTML='<div class="panel empty">Modul belum tersedia.</div>';return}
  const rows=await getRows(page,true);
  const bookCopies=page==="books"?await getRows("copies",true):[];
- root.innerHTML=`<div class="page-heading"><div><h1>${cfg.title}</h1><p>${cfg.sub}</p></div><button class="btn btn-primary" id="addRecord">＋ Tambah Data</button></div><div class="panel"><div class="toolbar"><input id="searchRows" placeholder="Cari data..."><select id="statusFilter"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="lunas">Lunas</option><option value="belum_lunas">Belum lunas</option></select><button class="btn btn-light" id="refreshRows">↻ Muat Ulang</button><button class="btn btn-outline" id="exportRows">Ekspor CSV</button></div><div class="table-wrap"><table><thead><tr>${cfg.fields.map(f=>`<th>${esc(f[1])}</th>`).join("")}${page==="books"?"<th>Total Eksemplar</th><th>Tersedia</th>":""}<th>Aksi</th></tr></thead><tbody id="rowsBody"></tbody></table></div><div class="footer-note" id="rowCount"></div></div>`;
+ root.innerHTML=`<div class="page-heading"><div><h1>${cfg.title}</h1><p>${cfg.sub}</p></div><button class="btn btn-primary" id="addRecord">＋ Tambah Data</button></div><div class="panel"><div class="toolbar"><input id="searchRows" placeholder="Cari data..."><select id="statusFilter"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="lunas">Lunas</option><option value="belum_lunas">Belum lunas</option></select><button class="btn btn-light" id="refreshRows">↻ Muat Ulang</button><button class="btn btn-outline" id="exportRows">Ekspor CSV</button>${page==="books"?'<button class="btn btn-primary" id="importExcelBtn">⇧ Import Excel</button><input id="importExcelInput" type="file" accept=".xlsx,.xls" hidden>':""}</div><div class="table-wrap"><table><thead><tr>${cfg.fields.map(f=>`<th>${esc(f[1])}</th>`).join("")}${page==="books"?"<th>Total Eksemplar</th><th>Tersedia</th>":""}<th>Aksi</th></tr></thead><tbody id="rowsBody"></tbody></table></div><div class="footer-note" id="rowCount"></div></div>`;
  const draw=()=>{
   const q=$("#searchRows").value.toLowerCase(),st=$("#statusFilter").value;
   const filtered=rows.filter(r=>(!st||r.status===st)&&cfg.fields.some(f=>String(r[f[0]]??"").toLowerCase().includes(q)));
@@ -564,6 +594,14 @@ async function renderCollectionPage(root,page){
  $("#addRecord").onclick=()=>page==="books"?openBookForm(null):page==="copies"?openCopyForm(null):openForm(page,null);
  $("#refreshRows").onclick=()=>{invalidate(page);renderCollectionPage(root,page)};
  $("#exportRows").onclick=()=>exportCSV(cfg.title,rows,cfg.fields);
+ if(page==="books"){
+  $("#importExcelBtn").onclick=()=>$("#importExcelInput").click();
+  $("#importExcelInput").onchange=async e=>{
+   const file=e.target.files?.[0];if(!file)return;
+   try{await importBooksFromExcel(file)}catch(err){toast("Gagal membaca Excel: "+err.message,true)}
+   finally{e.target.value=""}
+  };
+ }
  $("#rowsBody").onclick=e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const rec=rows.find(x=>x.id===edit.dataset.edit);if(page==="books")openBookForm(rec);else if(page==="copies")openCopyForm(rec);else openForm(page,rec)}if(del)confirmDelete(page,del.dataset.delete)};
 }
 async function nextSequence(collectionName,field,prefix,width){
@@ -572,34 +610,140 @@ async function nextSequence(collectionName,field,prefix,width){
  rows.forEach(r=>{const m=String(r[field]||"").match(new RegExp("^"+prefix.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(\\d+)$"));if(m)max=Math.max(max,Number(m[1]));});
  return prefix+String(max+1).padStart(width,"0");
 }
+// Import Excel: membaca sheet "Data Buku", menampilkan pratinjau, lalu membuat kode sistem otomatis.
+let xlsxLibraryPromise=null;
+function loadXLSXLibrary(){
+ if(window.XLSX)return Promise.resolve(window.XLSX);
+ if(!xlsxLibraryPromise){
+  xlsxLibraryPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement("script");
+   script.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+   script.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error("Library Excel tidak tersedia."));
+   script.onerror=()=>reject(new Error("Library Excel gagal dimuat. Periksa koneksi internet."));
+   document.head.appendChild(script);
+  });
+ }
+ return xlsxLibraryPromise;
+}
+function normalizeExcelHeader(value){return String(value??"").trim().toLowerCase().replace(/[\s_]+/g," ")}
+function excelCellText(value){return value===null||value===undefined?"":String(value).trim()}
+async function importBooksFromExcel(file){
+ const XLSX=await loadXLSXLibrary();
+ const workbook=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:false});
+ const sheetName=workbook.SheetNames.find(n=>normalizeExcelHeader(n)==="data buku")||workbook.SheetNames[0];
+ if(!sheetName)throw new Error("Workbook tidak memiliki sheet.");
+ const matrix=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{header:1,defval:"",raw:false});
+ const headerIndex=matrix.findIndex(row=>row.some(cell=>normalizeExcelHeader(cell)==="judul buku"));
+ if(headerIndex<0)throw new Error('Header "Judul Buku" tidak ditemukan. Gunakan format Data_Koleksi_Buku.xlsx.');
+ const headers=matrix[headerIndex].map(normalizeExcelHeader);
+ const aliases={title:["judul buku"],isbn:["isbn"],category:["kategori"],author:["penulis"],publisher:["penerbit"],publicationYear:["tahun terbit","tahun"],shelf:["lokasi rak","rak"],description:["deskripsi"],initialCopies:["jumlah eksemplar awal","jumlah eksemplar","jumlah buku"]};
+ const indexOf=key=>headers.findIndex(h=>(aliases[key]||[]).includes(h));
+ if(indexOf("title")<0||indexOf("initialCopies")<0)throw new Error('Kolom "Judul Buku" dan "Jumlah Eksemplar Awal" wajib tersedia.');
+ const existingBooks=await getRows("books",true);
+ const existingTitles=new Set(existingBooks.map(b=>String(b.title||"").trim().toLowerCase()).filter(Boolean));
+ const existingIsbns=new Set(existingBooks.map(b=>String(b.isbn||"").trim().toLowerCase()).filter(Boolean));
+ const seenTitles=new Set(),seenIsbns=new Set(),parsed=[];
+ for(let rowIndex=headerIndex+1;rowIndex<matrix.length;rowIndex++){
+  const row=matrix[rowIndex],get=key=>{const i=indexOf(key);return i<0?"":excelCellText(row[i])};
+  const title=get("title");if(!title||/^total\s+eksemplar/i.test(title))continue;
+  const isbn=get("isbn"),copiesRaw=get("initialCopies");
+  const copies=Number(String(copiesRaw).replace(/\.(?=\d{3}(?:\D|$))/g,"").replace(",","."));
+  let issue="";
+  if(!Number.isInteger(copies)||copies<1||copies>450)issue="Jumlah eksemplar harus 1 sampai 450";
+  else if(existingTitles.has(title.toLowerCase())||(isbn&&existingIsbns.has(isbn.toLowerCase())))issue="Judul atau ISBN sudah ada";
+  else if(seenTitles.has(title.toLowerCase())||(isbn&&seenIsbns.has(isbn.toLowerCase())))issue="Duplikat di dalam file Excel";
+  seenTitles.add(title.toLowerCase());if(isbn)seenIsbns.add(isbn.toLowerCase());
+  const year=get("publicationYear");
+  parsed.push({rowNumber:rowIndex+1,title,isbn,category:get("category"),author:get("author"),publisher:get("publisher"),publicationYear:year?(Number(year.replace(/\D/g,""))||year):0,shelf:get("shelf"),description:get("description"),initialCopies:copies,issue});
+ }
+ if(!parsed.length)throw new Error("Tidak ada baris data buku yang dapat dibaca.");
+ const valid=parsed.filter(x=>!x.issue);
+ const previewRows=parsed.map(x=>`<tr><td>${x.rowNumber}</td><td>${esc(x.title)}</td><td>${esc(x.author||"-")}</td><td>${esc(x.category||"-")}</td><td>${x.initialCopies||"-"}</td><td>${x.issue?`<span class="pill red">${esc(x.issue)}</span>`:'<span class="pill green">Siap diimpor</span>'}</td></tr>`).join("");
+ $("#modalRoot").innerHTML=`<div class="modal-backdrop" id="excelPreviewBackdrop"><div class="modal" style="width:min(1050px,100%)"><div class="modal-head"><div><h3>Pratinjau Import Buku Excel</h3><small class="muted">${esc(file.name)} · Sheet: ${esc(sheetName)}</small></div><button class="icon-btn" id="closeExcelPreview">✕</button></div><div class="modal-body"><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px"><div class="stat" style="min-height:90px;padding:14px"><small>Total baris buku</small><strong style="font-size:24px">${parsed.length}</strong></div><div class="stat" style="min-height:90px;padding:14px"><small>Siap diimpor</small><strong style="font-size:24px;color:var(--green)">${valid.length}</strong></div><div class="stat" style="min-height:90px;padding:14px"><small>Dilewati</small><strong style="font-size:24px;color:var(--red)">${parsed.length-valid.length}</strong></div></div><div class="section-note">Kolom Kode Buku dari Excel tidak digunakan. Sistem membuat kode RB-BK- dan INV secara otomatis. Data duplikat atau jumlah eksemplar tidak valid akan dilewati.</div><div class="table-wrap" style="max-height:48vh;overflow:auto"><table style="min-width:800px"><thead><tr><th>Baris</th><th>Judul Buku</th><th>Penulis</th><th>Kategori</th><th>Eksemplar</th><th>Status</th></tr></thead><tbody>${previewRows}</tbody></table></div></div><div class="modal-foot"><button type="button" class="btn btn-outline" id="cancelExcelImport">Batal</button><button type="button" class="btn btn-primary" id="confirmExcelImport" ${valid.length?"":"disabled"}>Import ${valid.length} Buku</button></div></div></div>`;
+ const closePreview=()=>{$("#modalRoot").innerHTML=""};
+ $("#closeExcelPreview").onclick=$("#cancelExcelImport").onclick=closePreview;
+ $("#excelPreviewBackdrop").onclick=e=>{if(e.target.id==="excelPreviewBackdrop")closePreview()};
+ $("#confirmExcelImport").onclick=async()=>{
+  const button=$("#confirmExcelImport");button.disabled=true;button.textContent="Mengimpor...";
+  try{
+   const latestBooks=await getRows("books",true),latestCopies=await getRows("copies",true);
+   let bookSequence=Math.max(0,...latestBooks.map(b=>Number(String(b.bookCode||"").match(/^RB-BK-(\d+)$/)?.[1]||0)));
+   let inventorySequence=Math.max(0,...latestCopies.map(c=>Number(String(c.inventoryCode||"").match(/^INV(\d+)$/)?.[1]||0)));
+   const imported=[];
+   for(let idx=0;idx<valid.length;idx++){
+    const item=valid[idx];bookSequence++;
+    const bookCode="RB-BK-"+String(bookSequence).padStart(6,"0"),batch=writeBatch(db),bookRef=doc(collection(db,"books"));
+    batch.set(bookRef,{bookCode,title:item.title,isbn:item.isbn,category:item.category,author:item.author,publisher:item.publisher,publicationYear:item.publicationYear,shelf:item.shelf,description:item.description,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    for(let c=0;c<item.initialCopies;c++){
+     inventorySequence++;
+     batch.set(doc(collection(db,"copies")),{inventoryCode:"INV"+String(inventorySequence).padStart(6,"0"),bookId:bookRef.id,bookCode,bookTitle:item.title,condition:"Baik",status:"tersedia",location:item.shelf||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    }
+    await batch.commit();imported.push({title:item.title,bookCode,copies:item.initialCopies});
+    button.textContent=`Mengimpor ${idx+1}/${valid.length}...`;
+   }
+   invalidate("books","copies");closePreview();
+   toast(`Import selesai: ${imported.length} buku dan ${imported.reduce((n,x)=>n+x.copies,0)} eksemplar berhasil disimpan.`);
+   await renderPage();
+  }catch(err){
+   button.disabled=false;button.textContent="Coba Lagi";
+   toast("Import terhenti: "+err.message+". Buku yang sudah berhasil disimpan tetap tersimpan.",true);
+   invalidate("books","copies");
+  }
+ };
+}
+
 async function openBookForm(record){
  const isEdit=!!record;
  let suggestedCode=record?.bookCode||await nextSequence("books","bookCode","RB-BK-",6);
+ const existingCopies=isEdit?(await getRows("copies",true)).filter(c=>c.bookId===record.id):[];
  const inputs=collections.books.fields.map(f=>{
   const [key,label,kind,required]=f;const value=record?.[key]??"";
   if(kind==="textarea")return `<div class="field" style="grid-column:1/-1"><label>${label}</label><textarea name="${key}" rows="3">${esc(value)}</textarea></div>`;
   if(key==="bookCode")return `<div class="field"><label>${label} *</label><input name="${key}" value="${esc(suggestedCode)}" readonly required></div>`;
   return `<div class="field"><label>${label}${required?" *":""}</label><input name="${key}" type="${kind}" value="${esc(value)}" ${required?"required":""} ${kind==="number"?'min="0"':''}></div>`;
  }).join("");
- const copyField=isEdit?"":`<div class="field"><label>Jumlah Eksemplar Awal *</label><input name="initialCopies" type="number" min="1" max="450" value="1" required><small class="muted">Sistem akan membuat kode inventaris INV000001, INV000002, dan seterusnya.</small></div>`;
+ const copyField=`<div class="field"><label>Jumlah Eksemplar Awal *</label><input name="initialCopies" type="number" min="1" max="450" value="${isEdit?existingCopies.length:1}" required><small class="muted">${isEdit?`Jumlah saat ini: ${existingCopies.length}.`:"Sistem membuat kode inventaris secara otomatis."} Sistem menambah atau mengurangi eksemplar yang tersedia. Eksemplar yang sedang dipinjam atau memiliki status khusus tidak akan dihapus otomatis.</small></div>`;
  showModal(`${isEdit?"Edit":"Tambah"} Data Buku`,`${inputs}${copyField}`,"Simpan Buku");
  $("#recordForm").onsubmit=async e=>{
   e.preventDefault();const fd=new FormData(e.target),data={};
   collections.books.fields.forEach(f=>{let v=fd.get(f[0]);if(f[2]==="number")v=v===""?0:Number(v);data[f[0]]=v});
   data.updatedAt=serverTimestamp();
+  const desiredCopies=Number(fd.get("initialCopies"));
   const btn=e.target.querySelector('[type="submit"]');btn.disabled=true;btn.textContent="Menyimpan...";
   try{
+   if(!Number.isInteger(desiredCopies)||desiredCopies<1||desiredCopies>450)throw new Error("Jumlah eksemplar harus bilangan bulat antara 1 sampai 450.");
    if(isEdit){
-    const copies=await getRows("copies",true);const related=copies.filter(c=>c.bookId===record.id);
-    if(related.length>450)throw new Error("Jumlah eksemplar terkait melebihi batas pembaruan sekaligus. Hubungi pengelola sistem untuk pembaruan bertahap.");
-    const batch=writeBatch(db);
-    batch.update(doc(db,"books",record.id),data);
-    related.forEach(c=>batch.update(doc(db,"copies",c.id),{bookTitle:data.title,bookCode:data.bookCode,updatedAt:serverTimestamp()}));
-    await batch.commit();
-    invalidate("books","copies");toast("Data buku dan relasi eksemplarnya berhasil diperbarui.");
+    const related=(await getRows("copies",true)).filter(c=>c.bookId===record.id);
+    const protectedCopies=related.filter(c=>c.status!=="tersedia");
+    if(desiredCopies<protectedCopies.length)throw new Error(`Jumlah tidak dapat kurang dari ${protectedCopies.length}, karena ada eksemplar yang sedang dipinjam atau memiliki status khusus.`);
+    const available=related.filter(c=>c.status==="tersedia");
+    const removeCount=Math.max(0,related.length-desiredCopies);
+    if(removeCount>available.length)throw new Error("Pengurangan jumlah eksemplar hanya dapat mengambil eksemplar berstatus tersedia.");
+    const firstInventory=await nextSequence("copies","inventoryCode","INV",6);
+    const invStart=Number(firstInventory.slice(3));
+    const addCount=Math.max(0,desiredCopies-related.length);
+    await updateDoc(doc(db,"books",record.id),data);
+    for(let i=0;i<related.length;i+=450){
+     const batch=writeBatch(db);
+     related.slice(i,i+450).forEach(c=>batch.update(doc(db,"copies",c.id),{bookTitle:data.title,bookCode:data.bookCode,location:data.shelf||c.location||"",updatedAt:serverTimestamp()}));
+     await batch.commit();
+    }
+    for(let i=0;i<removeCount;i+=450){
+     const batch=writeBatch(db);
+     available.slice(i,i+450).forEach(c=>batch.delete(doc(db,"copies",c.id)));
+     await batch.commit();
+    }
+    for(let offset=0;offset<addCount;offset+=450){
+     const batch=writeBatch(db);
+     for(let i=offset;i<Math.min(offset+450,addCount);i++){
+      const copyRef=doc(collection(db,"copies"));
+      batch.set(copyRef,{inventoryCode:"INV"+String(invStart+i).padStart(6,"0"),bookId:record.id,bookCode:data.bookCode,bookTitle:data.title,condition:"Baik",status:"tersedia",location:data.shelf||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+     }
+     await batch.commit();
+    }
+    invalidate("books","copies");
+    toast(`Data buku diperbarui. Jumlah eksemplar sekarang ${desiredCopies}.`);
    }else{
-    const copiesCount=Number(fd.get("initialCopies"));
-    if(!Number.isInteger(copiesCount)||copiesCount<1||copiesCount>450)throw new Error("Jumlah eksemplar harus antara 1 sampai 450.");
     const existing=await getRows("books",true);
     if(existing.some(b=>String(b.bookCode||"").toLowerCase()===String(data.bookCode).toLowerCase()))throw new Error("Kode buku sudah digunakan. Muat ulang lalu coba lagi.");
     const firstInventory=await nextSequence("copies","inventoryCode","INV",6);
@@ -607,12 +751,11 @@ async function openBookForm(record){
     const batch=writeBatch(db);
     const bookRef=doc(collection(db,"books"));
     batch.set(bookRef,{...data,createdAt:serverTimestamp()});
-    for(let i=0;i<copiesCount;i++){
-     const inventoryCode="INV"+String(start+i).padStart(6,"0");
+    for(let i=0;i<desiredCopies;i++){
      const copyRef=doc(collection(db,"copies"));
-     batch.set(copyRef,{inventoryCode,bookId:bookRef.id,bookCode:data.bookCode,bookTitle:data.title,condition:"Baik",status:"tersedia",location:data.shelf||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+     batch.set(copyRef,{inventoryCode:"INV"+String(start+i).padStart(6,"0"),bookId:bookRef.id,bookCode:data.bookCode,bookTitle:data.title,condition:"Baik",status:"tersedia",location:data.shelf||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
     }
-    await batch.commit();invalidate("books","copies");toast(`${data.title} berhasil ditambahkan dengan ${copiesCount} eksemplar.`);
+    await batch.commit();invalidate("books","copies");toast(`${data.title} berhasil ditambahkan dengan ${desiredCopies} eksemplar.`);
    }
    closeModal();renderPage();
   }catch(err){toast("Gagal menyimpan: "+err.message,true);btn.disabled=false;btn.textContent="Simpan Buku"}
@@ -697,6 +840,31 @@ function dayDiff(a,b){
  const [by,bm,bd]=String(b).slice(0,10).split("-").map(Number);
  return Math.max(0,Math.floor((Date.UTC(by,bm-1,bd)-Date.UTC(ay,am-1,ad))/86400000));
 }
+function receiptEscape(value){return String(value??"-").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function printTransactionReceipt(kind,data){
+ const isReturn=kind==="return",title=isReturn?"BUKTI PENGEMBALIAN BUKU":"BUKTI PEMINJAMAN BUKU";
+ const rows=isReturn?[
+  ["Kode Pengembalian",data.returnCode],["Kode Peminjaman",data.loanCode],["Nama Peminjam",data.memberName],["NPM / ID Anggota",data.memberCode],["Judul Buku",data.bookTitle],["Kode Eksemplar",data.inventoryCode],["Tanggal Pinjam",dateText(data.loanDate)],["Batas Pengembalian",dateText(data.dueDate)],["Tanggal Kembali",dateText(data.returnDate)],["Kondisi Buku",data.condition],["Keterlambatan",`${Number(data.lateDays||0)} hari`],["Denda",rupiah(data.fineAmount||0)]
+ ]:[
+  ["Kode Peminjaman",data.loanCode],["Nama Peminjam",data.memberName],["NPM / ID Anggota",data.memberCode],["Judul Buku",data.bookTitle],["Kode Eksemplar",data.inventoryCode],["Tanggal Pinjam",dateText(data.loanDate)],["Batas Pengembalian",dateText(data.dueDate)],["Status",data.status||"dipinjam"]
+ ];
+ const qrPayload={
+  system:"Ruang Baca Fisika",version:1,type:isReturn?"pengembalian":"peminjaman",
+  transactionId:data.id||"",transactionCode:isReturn?(data.returnCode||""):(data.loanCode||""),
+  loanCode:data.loanCode||"",memberName:data.memberName||"",memberCode:data.memberCode||"",
+  bookTitle:data.bookTitle||"",inventoryCode:data.inventoryCode||"",loanDate:data.loanDate||"",
+  dueDate:data.dueDate||"",returnDate:data.returnDate||"",condition:data.condition||"",
+  lateDays:Number(data.lateDays||0),fineAmount:Number(data.fineAmount||0)
+ };
+ const qrText=encodeURIComponent(JSON.stringify(qrPayload));
+ const win=window.open("","_blank","width=850,height=900");
+ if(!win){toast("Izinkan pop-up browser untuk mencetak bukti.",true);return}
+ win.document.open();win.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${title}</title><style>
+ *{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#172b43;margin:0;padding:35px}.sheet{max-width:720px;margin:auto;border:1px solid #d9e2ec;padding:34px}.brand{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1d5d99;padding-bottom:18px;margin-bottom:24px}.brand h2{margin:0;color:#12385f;font-size:21px}.brand p{margin:5px 0 0;color:#60748a;font-size:12px}.mark{width:54px;height:54px;border-radius:12px;background:#1f78c8;color:white;display:grid;place-items:center;font-weight:bold;font-size:22px}.heading{text-align:center;margin:20px 0 24px}.heading h1{font-size:18px;letter-spacing:.6px;margin:0 0 6px}.heading p{color:#64748b;font-size:12px;margin:0}.details{width:100%;border-collapse:collapse}.details td{padding:10px 8px;border-bottom:1px solid #e7edf3;vertical-align:top}.details td:first-child{width:38%;color:#60748a}.details td:nth-child(2){font-weight:600}.note{margin-top:20px;padding:13px;background:#f2f7fc;border-left:3px solid #2d83d5;font-size:12px;line-height:1.6}.qr-block{display:flex;align-items:center;gap:18px;margin-top:20px;padding:14px;border:1px solid #dce6f0;border-radius:10px}.qr-block #receiptQr{width:124px;height:124px;flex:none}.qr-block #receiptQr img,.qr-block #receiptQr canvas{width:124px!important;height:124px!important}.qr-copy{font-size:11px;line-height:1.6;color:#52657c}.qr-copy b{display:block;color:#173d68;font-size:12px;margin-bottom:4px}.sign{display:flex;justify-content:space-between;margin-top:35px;text-align:center}.sign div{width:190px}.sign span{display:block;margin-top:55px;border-top:1px solid #8da0b5;padding-top:8px;font-size:12px}.footer{text-align:center;margin-top:24px;color:#738397;font-size:10px}@media print{body{padding:0}.sheet{border:0;padding:12mm;max-width:none}@page{size:A4;margin:10mm}}
+ </style></head><body><main class="sheet"><header class="brand"><div><h2>RUANG BACA FISIKA</h2><p>FMIPA UNIVERSITAS LAMPUNG</p></div><div class="mark">RB</div></header><section class="heading"><h1>${title}</h1><p>Dokumen administrasi perpustakaan</p></section><table class="details">${rows.map(([k,v])=>`<tr><td>${receiptEscape(k)}</td><td>${receiptEscape(v)}</td></tr>`).join("")}</table><div class="note">Simpan bukti ini sebagai arsip transaksi. QR Code memuat ringkasan data transaksi untuk diperiksa saat dipindai. Data QR merupakan salinan informasi pada saat bukti dicetak.</div><section class="qr-block"><div id="receiptQr"></div><div class="qr-copy"><b>IDENTITAS DIGITAL TRANSAKSI</b>Scan QR Code untuk membaca kode transaksi, identitas peminjam, buku, dan rincian tanggal. Kode transaksi: ${receiptEscape(qrPayload.transactionCode)}</div></section><div id="qrPayload" hidden>${qrText}</div><div class="sign"><div>Petugas Perpustakaan<span>Administrator</span></div><div>Peminjam<span>${receiptEscape(data.memberName||"Nama Peminjam")}</span></div></div><div class="footer">Ruang Baca Fisika · FMIPA Universitas Lampung</div></main><script>
+ window.onload=()=>{const printNow=()=>setTimeout(()=>window.print(),500);const script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";script.onload=()=>{try{new QRCode(document.getElementById("receiptQr"),{text:decodeURIComponent(document.getElementById("qrPayload").textContent),width:124,height:124,colorDark:"#102f53",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}catch(e){document.getElementById("receiptQr").textContent="QR tidak tersedia"}printNow()};script.onerror=()=>{document.getElementById("receiptQr").textContent="QR tidak tersedia";printNow()};document.head.appendChild(script)};<\/script><\/body><\/html>`);
+ win.document.close();
+}
 function effectiveLoanStatus(loan){
  if(loan.status==="dikembalikan")return "dikembalikan";
  if(loan.status==="terlambat"|| (loan.dueDate&&dayDiff(loan.dueDate,localYMD())>0))return "terlambat";
@@ -707,13 +875,13 @@ async function renderLoanPage(root){
  const active=loans.filter(x=>x.status!=="dikembalikan");
  root.innerHTML=`<div class="page-heading"><div><h1>Peminjaman Buku</h1><p>Catat peminjaman dengan validasi anggota dan eksemplar tersedia.</p></div><button class="btn btn-primary" id="newLoan">＋ Transaksi Peminjaman</button></div>
  <div class="stats"><div class="stat"><span class="muted">Peminjaman Aktif</span><strong>${active.length}</strong><small>Belum dikembalikan</small></div><div class="stat"><span class="muted">Terlambat</span><strong>${active.filter(x=>effectiveLoanStatus(x)==="terlambat").length}</strong><small>Melewati batas pengembalian</small></div><div class="stat"><span class="muted">Eksemplar Tersedia</span><strong>${copies.filter(x=>x.status==="tersedia").length}</strong><small>Siap dipinjam</small></div></div>
- <div class="panel"><div class="toolbar"><input id="loanSearch" placeholder="Cari peminjam, judul, atau kode..."><select id="loanFilter"><option value="">Semua status</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="dikembalikan">Dikembalikan</option></select><button class="btn btn-light" id="loanRefresh">↻ Muat Ulang</button><button class="btn btn-outline" id="loanExport">Ekspor CSV</button></div><div class="table-wrap"><table><thead><tr><th>Kode Pinjam</th><th>Peminjam</th><th>Judul Buku</th><th>Eksemplar</th><th>Tanggal Pinjam</th><th>Batas Kembali</th><th>Status</th></tr></thead><tbody id="loanRows"></tbody></table></div><div class="footer-note">${loans.length} transaksi peminjaman tercatat</div></div>`;
+ <div class="panel"><div class="toolbar"><input id="loanSearch" placeholder="Cari peminjam, judul, atau kode..."><select id="loanFilter"><option value="">Semua status</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="dikembalikan">Dikembalikan</option></select><button class="btn btn-light" id="loanRefresh">↻ Muat Ulang</button><button class="btn btn-outline" id="loanExport">Ekspor CSV</button></div><div class="table-wrap"><table><thead><tr><th>Kode Pinjam</th><th>Peminjam</th><th>Judul Buku</th><th>Eksemplar</th><th>Tanggal Pinjam</th><th>Batas Kembali</th><th>Status</th><th>Bukti</th></tr></thead><tbody id="loanRows"></tbody></table></div><div class="footer-note">${loans.length} transaksi peminjaman tercatat</div></div>`;
  const draw=()=>{
   const q=$("#loanSearch").value.toLowerCase(),f=$("#loanFilter").value;
   const arr=loans.filter(x=>{const st=effectiveLoanStatus(x);return(!f||st===f)&&[x.loanCode,x.memberName,x.memberCode,x.bookTitle,x.inventoryCode].some(v=>String(v||"").toLowerCase().includes(q))});
-  $("#loanRows").innerHTML=arr.length?arr.sort((a,b)=>String(b.loanDate||"").localeCompare(String(a.loanDate||""))).map(x=>`<tr><td>${esc(x.loanCode||"-")}</td><td>${esc(x.memberName||"-")}<br><span class="muted">${esc(x.memberCode||"")}</span></td><td>${esc(x.bookTitle||"-")}</td><td>${esc(x.inventoryCode||"-")}</td><td>${dateText(x.loanDate)}</td><td>${dateText(x.dueDate)}</td><td>${fmtStatus(effectiveLoanStatus(x))}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">Belum ada transaksi peminjaman.</td></tr>';
+  $("#loanRows").innerHTML=arr.length?arr.sort((a,b)=>String(b.loanDate||"").localeCompare(String(a.loanDate||""))).map(x=>`<tr><td>${esc(x.loanCode||"-")}</td><td>${esc(x.memberName||"-")}<br><span class="muted">${esc(x.memberCode||"")}</span></td><td>${esc(x.bookTitle||"-")}</td><td>${esc(x.inventoryCode||"-")}</td><td>${dateText(x.loanDate)}</td><td>${dateText(x.dueDate)}</td><td>${fmtStatus(effectiveLoanStatus(x))}</td><td><button class="btn btn-outline btn-sm" data-print-loan="${esc(x.id)}">Cetak</button></td></tr>`).join(""):'<tr><td colspan="8" class="empty">Belum ada transaksi peminjaman.</td></tr>';
  };
- draw();$("#loanSearch").oninput=draw;$("#loanFilter").onchange=draw;
+ draw();$("#loanRows").onclick=e=>{const b=e.target.closest("[data-print-loan]");if(!b)return;const loan=loans.find(x=>x.id===b.dataset.printLoan);if(loan)printTransactionReceipt("loan",{...loan,status:effectiveLoanStatus(loan)})};$("#loanSearch").oninput=draw;$("#loanFilter").onchange=draw;
  $("#loanRefresh").onclick=()=>{invalidate("loans","members","copies");renderLoanPage(root)};
  $("#loanExport").onclick=()=>exportCSV("Peminjaman",loans,collections.loans.fields);
  $("#newLoan").onclick=async()=>{
@@ -743,7 +911,8 @@ async function renderLoanPage(root){
 async function renderReturnPage(root){
  const [loans,returns]=await Promise.all(["loans","returns"].map(n=>getRows(n,true)));
  const active=loans.filter(x=>x.status!=="dikembalikan");
- root.innerHTML=`<div class="page-heading"><div><h1>Pengembalian Buku</h1><p>Proses pengembalian dan pembaruan status inventaris secara otomatis.</p></div><button class="btn btn-primary" id="newReturn">＋ Proses Pengembalian</button></div><div class="panel"><div class="panel-head"><div><h3>Riwayat Pengembalian</h3><p>${returns.length} transaksi tercatat</p></div></div><div class="table-wrap"><table><thead><tr><th>Kode Kembali</th><th>Kode Pinjam</th><th>Peminjam</th><th>Judul Buku</th><th>Tanggal Kembali</th><th>Denda</th><th>Kondisi</th></tr></thead><tbody>${returns.length?returns.sort((a,b)=>String(b.returnDate||"").localeCompare(String(a.returnDate||""))).map(x=>`<tr><td>${esc(x.returnCode||"-")}</td><td>${esc(x.loanCode||"-")}</td><td>${esc(x.memberName||"-")}</td><td>${esc(x.bookTitle||"-")}</td><td>${dateText(x.returnDate)}</td><td>${rupiah(x.fineAmount||0)}</td><td>${fmtStatus(x.condition)}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">Belum ada pengembalian.</td></tr>'}</tbody></table></div></div>`;
+ root.innerHTML=`<div class="page-heading"><div><h1>Pengembalian Buku</h1><p>Proses pengembalian dan pembaruan status inventaris secara otomatis.</p></div><button class="btn btn-primary" id="newReturn">＋ Proses Pengembalian</button></div><div class="panel"><div class="panel-head"><div><h3>Riwayat Pengembalian</h3><p>${returns.length} transaksi tercatat</p></div></div><div class="table-wrap"><table><thead><tr><th>Kode Kembali</th><th>Kode Pinjam</th><th>Peminjam</th><th>Judul Buku</th><th>Tanggal Kembali</th><th>Denda</th><th>Kondisi</th><th>Bukti</th></tr></thead><tbody>${returns.length?returns.sort((a,b)=>String(b.returnDate||"").localeCompare(String(a.returnDate||""))).map(x=>`<tr><td>${esc(x.returnCode||"-")}</td><td>${esc(x.loanCode||"-")}</td><td>${esc(x.memberName||"-")}</td><td>${esc(x.bookTitle||"-")}</td><td>${dateText(x.returnDate)}</td><td>${rupiah(x.fineAmount||0)}</td><td>${fmtStatus(x.condition)}</td><td><button class="btn btn-outline btn-sm" data-print-return="${esc(x.id)}">Cetak</button></td></tr>`).join(""):'<tr><td colspan="8" class="empty">Belum ada pengembalian.</td></tr>'}</tbody></table></div></div>`;
+ root.querySelector("tbody").onclick=e=>{const b=e.target.closest("[data-print-return]");if(!b)return;const item=returns.find(x=>x.id===b.dataset.printReturn);if(!item)return;const loan=loans.find(x=>x.id===item.loanId)||{};printTransactionReceipt("return",{...loan,...item})};
  $("#newReturn").onclick=async()=>{
   if(!active.length){toast("Tidak ada peminjaman aktif yang perlu dikembalikan.");return}
   const options=active.map(x=>`<option value="${esc(x.id)}">${esc(x.loanCode||"")} · ${esc(x.memberName||"")} · ${esc(x.bookTitle||"")} (${esc(x.inventoryCode||"")})</option>`).join("");
@@ -788,6 +957,216 @@ async function renderFinePage(root){
 }
 
 async function renderConditions(root){const rows=await getRows("copies",true);root.innerHTML=`<div class="page-heading"><div><h1>Kondisi Buku</h1><p>Pemantauan kondisi setiap eksemplar</p></div><button class="btn btn-primary" id="goCopies">Kelola Eksemplar</button></div><div class="stats"><div class="stat"><span class="muted">Kondisi Baik</span><strong>${rows.filter(x=>x.condition==="Baik").length}</strong></div><div class="stat"><span class="muted">Rusak Ringan</span><strong>${rows.filter(x=>x.condition==="Rusak Ringan").length}</strong></div><div class="stat"><span class="muted">Rusak Berat / Hilang</span><strong>${rows.filter(x=>["Rusak Berat"].includes(x.condition)||x.status==="hilang").length}</strong></div></div><div class="panel"><div class="panel-head"><h3>Daftar Kondisi Eksemplar</h3></div><div class="table-wrap"><table><thead><tr><th>Kode Inventaris</th><th>Judul Buku</th><th>Kondisi</th><th>Status</th><th>Lokasi</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td>${esc(x.inventoryCode)}</td><td>${esc(x.bookTitle)}</td><td>${fmtStatus(x.condition)}</td><td>${fmtStatus(x.status)}</td><td>${esc(x.location||"-")}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada data eksemplar.</td></tr>'}</tbody></table></div></div>`;$("#goCopies").onclick=()=>navTo("copies")}
+
+let qrScannerInstance=null,qrScannerRunning=false,qrScannerBusy=false,qrScannerScriptPromise=null;
+function loadQRScannerLibrary(){
+ if(window.Html5Qrcode)return Promise.resolve();
+ if(qrScannerScriptPromise)return qrScannerScriptPromise;
+ qrScannerScriptPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
+  script.onload=()=>window.Html5Qrcode?resolve():reject(new Error("Library pemindai QR tidak dapat dimuat."));
+  script.onerror=()=>reject(new Error("Gagal memuat library pemindai QR. Periksa koneksi internet."));
+  document.head.appendChild(script);
+ });
+ return qrScannerScriptPromise;
+}
+async function verifyTransactionQR(rawValue){
+ if(qrScannerBusy)return;
+ qrScannerBusy=true;
+ const result=$("#qrVerifyResult");
+ if(!result){qrScannerBusy=false;return}
+ result.className="qr-result";
+ result.innerHTML="<h4>Memeriksa transaksi...</h4><p>Data QR sedang dicocokkan dengan database Firebase.</p>";
+ try{
+  let payload;
+  try{payload=JSON.parse(String(rawValue??"").trim())}
+  catch(_){throw new Error("Format QR tidak dikenali. Gunakan QR bukti transaksi dari Ruang Baca Fisika.")}
+  if(payload.system!=="Ruang Baca Fisika"||Number(payload.version)!==1)throw new Error("QR bukan berasal dari format transaksi Ruang Baca Fisika.");
+  if(!["peminjaman","pengembalian"].includes(payload.type))throw new Error("Jenis transaksi pada QR tidak valid.");
+  if(!payload.transactionId)throw new Error("QR tidak memuat ID transaksi untuk verifikasi.");
+  const collectionName=payload.type==="pengembalian"?"returns":"loans";
+  const snap=await getDoc(doc(db,collectionName,String(payload.transactionId)));
+  if(!snap.exists())throw new Error("Transaksi tidak ditemukan di database. QR mungkin berasal dari data yang sudah tidak tersedia.");
+  const record={id:snap.id,...snap.data()};
+  let loan=record,returnRecord=null;
+  if(payload.type==="pengembalian"){
+   returnRecord=record;
+   if(!record.loanId)throw new Error("Relasi transaksi peminjaman tidak tersedia.");
+   const loanSnap=await getDoc(doc(db,"loans",String(record.loanId)));
+   loan=loanSnap.exists()?{id:loanSnap.id,...loanSnap.data()}:null;
+  }
+  const liveCode=payload.type==="pengembalian"?(record.returnCode||"-"):(record.loanCode||"-");
+  const isConsistent=payload.type==="pengembalian"
+   ? String(record.returnCode||"")===String(payload.transactionCode||"") && String(record.loanCode||"")===String(payload.loanCode||"")
+   : String(record.loanCode||"")===String(payload.transactionCode||"");
+  const details=[
+   ["Status verifikasi","Data cocok dengan Firebase"],
+   ["Jenis transaksi",payload.type==="pengembalian"?"Pengembalian":"Peminjaman"],
+   ["Kode transaksi",liveCode],
+   ["Kode peminjaman",record.loanCode||loan?.loanCode||"-"],
+   ["Nama peminjam",record.memberName||loan?.memberName||"-"],
+   ["NPM / ID anggota",record.memberCode||loan?.memberCode||"-"],
+   ["Judul buku",record.bookTitle||loan?.bookTitle||"-"],
+   ["Kode eksemplar",record.inventoryCode||loan?.inventoryCode||"-"],
+   ["Tanggal pinjam",dateText(loan?.loanDate||record.loanDate)],
+   ["Batas pengembalian",dateText(loan?.dueDate||record.dueDate)],
+   ["Tanggal kembali",dateText(returnRecord?.returnDate||record.returnDate)],
+   ["Kondisi buku",returnRecord?.condition||record.condition||"-"],
+   ["Denda",rupiah(returnRecord?.fineAmount??record.fineAmount??loan?.fineAmount??0)],
+   ["Status peminjaman saat ini",loan?.status||"Data peminjaman tidak ditemukan"]
+  ];
+  result.className="qr-result "+(isConsistent?"ok":"warn");
+  result.innerHTML=`<h4>${isConsistent?"✓ Transaksi berhasil diverifikasi":"⚠ Data ditemukan, tetapi kode QR tidak sepenuhnya cocok"}</h4><div class="qr-data">${details.map(([k,v])=>`<span>${esc(k)}</span><b>${esc(v)}</b>`).join("")}</div><p style="margin:14px 0 0">Hasil ini berasal dari data tersimpan di Firebase, bukan hanya dari teks QR.</p>`;
+ }catch(err){
+  result.className="qr-result warn";
+  result.innerHTML=`<h4>Verifikasi belum berhasil</h4><p>${esc(err.message||"Terjadi kesalahan saat memeriksa transaksi.")}</p>`;
+ }finally{qrScannerBusy=false}
+}
+async function stopQRScanner(){
+ if(qrScannerInstance&&qrScannerRunning){
+  try{await qrScannerInstance.stop()}catch(e){console.warn("Scanner stop:",e)}
+  try{await qrScannerInstance.clear()}catch(e){console.warn("Scanner clear:",e)}
+ }
+ qrScannerRunning=false;qrScannerInstance=null;
+ const btn=$("#qrStartCamera");if(btn){btn.disabled=false;btn.textContent="Aktifkan Kamera"}
+ const stop=$("#qrStopCamera");if(stop)stop.disabled=true;
+}
+
+async function renderRemindersPage(root){
+ const [loans,members]=await Promise.all([getRows("loans",true),getRows("members",true)]);
+ const today=localYMD();
+ const active=loans.filter(x=>x.status!=="dikembalikan"&&x.dueDate);
+ const memberFor=loan=>members.find(m=>(loan.memberId&&m.id===loan.memberId)||(loan.memberCode&&m.memberCode===loan.memberCode));
+ const phoneFor=loan=>String(loan.phone||memberFor(loan)?.phone||"").replace(/\D/g,"");
+ const whatsappNumber=loan=>{
+  let n=phoneFor(loan);
+  if(n.startsWith("0"))n="62"+n.slice(1);
+  else if(n.startsWith("8"))n="62"+n;
+  return /^62\d{8,13}$/.test(n)?n:"";
+ };
+ const classify=loan=>{
+  const late=dayDiff(loan.dueDate,today);
+  const left=dayDiff(today,loan.dueDate);
+  if(loan.status==="terlambat"||late>0)return "terlambat";
+  if(left===0)return "hari_ini";
+  if(left<=3)return "segera";
+  return "aman";
+ };
+ const overdue=active.filter(x=>classify(x)==="terlambat");
+ const dueToday=active.filter(x=>classify(x)==="hari_ini");
+ const soon=active.filter(x=>classify(x)==="segera");
+ const shown=active.filter(x=>classify(x)!=="aman");
+ root.innerHTML=`
+ <div class="page-heading"><div><h1>Pengingat Pengembalian</h1><p>Pantau peminjaman yang jatuh tempo hari ini, mendekati batas, atau sudah terlambat.</p></div><button class="btn btn-light" id="reminderRefresh">↻ Muat Ulang</button></div>
+ <div class="reminder-stats">
+  <div class="reminder-stat overdue"><span>Sudah Terlambat</span><strong>${overdue.length}</strong><small>Perlu tindak lanjut</small></div>
+  <div class="reminder-stat today"><span>Jatuh Tempo Hari Ini</span><strong>${dueToday.length}</strong><small>Batas pengembalian hari ini</small></div>
+  <div class="reminder-stat soon"><span>Jatuh Tempo 1-3 Hari</span><strong>${soon.length}</strong><small>Perlu pengingat lebih awal</small></div>
+  <div class="reminder-stat"><span>Total Peminjaman Aktif</span><strong>${active.length}</strong><small>Belum dikembalikan</small></div>
+ </div>
+ <div class="reminder-note">Pengingat WhatsApp membuka aplikasi WhatsApp dengan pesan yang sudah disiapkan. Admin tetap perlu memeriksa pesan dan menekan tombol Kirim. Sistem tidak mengirim pesan otomatis.</div>
+ <div class="panel">
+  <div class="toolbar"><input id="reminderSearch" placeholder="Cari nama, NPM, judul, atau kode...">
+   <select id="reminderFilter"><option value="all">Semua pengingat</option><option value="terlambat">Terlambat</option><option value="hari_ini">Jatuh tempo hari ini</option><option value="segera">1-3 hari lagi</option></select>
+   <button class="btn btn-outline" id="reminderExport">Ekspor CSV</button>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Kode Pinjam</th><th>Peminjam</th><th>Judul Buku</th><th>Eksemplar</th><th>Batas Kembali</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="reminderRows"></tbody></table></div>
+  <div class="footer-note" id="reminderCount">${shown.length} transaksi membutuhkan perhatian</div>
+ </div>`;
+ const statusLabel=x=>{
+  const kind=classify(x);
+  if(kind==="terlambat")return `<span class="pill red">Terlambat ${dayDiff(x.dueDate,today)} hari</span>`;
+  if(kind==="hari_ini")return '<span class="pill amber">Jatuh tempo hari ini</span>';
+  if(kind==="segera")return `<span class="pill amber">${dayDiff(today,x.dueDate)} hari lagi</span>`;
+  return '<span class="pill green">Aman</span>';
+ };
+ const messageFor=x=>{
+  const kind=classify(x);
+  const status=kind==="terlambat"?`sudah terlambat ${dayDiff(x.dueDate,today)} hari`:
+   kind==="hari_ini"?"jatuh tempo hari ini":`akan jatuh tempo dalam ${dayDiff(today,x.dueDate)} hari`;
+  return `Yth. ${x.memberName||"Anggota Ruang Baca Fisika"},\n\nKami mengingatkan bahwa buku "${x.bookTitle||"-"}" (kode eksemplar: ${x.inventoryCode||"-"}) ${status}. Batas pengembalian: ${dateText(x.dueDate)}.\n\nMohon segera mengembalikan buku ke Ruang Baca Fisika FMIPA Universitas Lampung. Jika sudah dikembalikan, silakan abaikan pesan ini.\n\nTerima kasih.`;
+ };
+ const draw=()=>{
+  const q=$("#reminderSearch").value.toLowerCase(),f=$("#reminderFilter").value;
+  const rows=active.filter(x=>{
+   const kind=classify(x);
+   const matchFilter=f==="all"?kind!=="aman":kind===f;
+   const matchText=[x.loanCode,x.memberName,x.memberCode,x.bookTitle,x.inventoryCode].some(v=>String(v||"").toLowerCase().includes(q));
+   return matchFilter&&matchText;
+  }).sort((a,b)=>String(a.dueDate||"").localeCompare(String(b.dueDate||"")));
+  $("#reminderRows").innerHTML=rows.length?rows.map(x=>{
+   const number=whatsappNumber(x);
+   const waUrl=number?`https://wa.me/${number}?text=${encodeURIComponent(messageFor(x))}`:"";
+   return `<tr>
+   <td>${esc(x.loanCode||"-")}</td>
+   <td>${esc(x.memberName||"-")}<br><span class="muted">${esc(x.memberCode||"")}</span></td>
+   <td>${esc(x.bookTitle||"-")}</td><td>${esc(x.inventoryCode||"-")}</td>
+   <td>${dateText(x.dueDate)}</td><td>${statusLabel(x)}</td>
+   <td><div class="action-row"><button class="btn btn-outline btn-sm" data-reminder-print="${esc(x.id)}">Cetak Bukti</button>${number?`<a class="btn btn-sm btn-primary" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:`<span class="muted" title="Nomor telepon anggota belum tersedia atau tidak valid">Nomor tidak ada</span>`}</div></td>
+  </tr>`;
+  }).join(""):'<tr><td colspan="7" class="empty">Tidak ada transaksi pada kategori ini.</td></tr>';
+  $("#reminderCount").textContent=`Menampilkan ${rows.length} dari ${active.length} peminjaman aktif`;
+ };
+ draw();
+ $("#reminderSearch").oninput=draw;
+ $("#reminderFilter").onchange=draw;
+ $("#reminderRows").onclick=e=>{
+  const b=e.target.closest("[data-reminder-print]");if(!b)return;
+  const loan=active.find(x=>x.id===b.dataset.reminderPrint);
+  if(loan)printTransactionReceipt("loan",{...loan,status:effectiveLoanStatus(loan)});
+ };
+ $("#reminderRefresh").onclick=()=>{invalidate("loans","members");renderRemindersPage(root)};
+ $("#reminderExport").onclick=()=>{
+  const rows=active.filter(x=>classify(x)!=="aman").map(x=>({
+   loanCode:x.loanCode||"",memberName:x.memberName||"",memberCode:x.memberCode||"",
+   bookTitle:x.bookTitle||"",inventoryCode:x.inventoryCode||"",loanDate:x.loanDate||"",
+   dueDate:x.dueDate||"",status:classify(x)==="terlambat"?"Terlambat":classify(x)==="hari_ini"?"Jatuh tempo hari ini":"Jatuh tempo 1-3 hari",
+   phone:phoneFor(x)
+  }));
+  exportCSV("pengingat_pengembalian",rows,[
+   ["loanCode","Kode Peminjaman"],["memberName","Nama Peminjam"],["memberCode","NPM"],
+   ["bookTitle","Judul Buku"],["inventoryCode","Kode Eksemplar"],["loanDate","Tanggal Pinjam"],
+   ["dueDate","Batas Kembali"],["status","Keterangan"],["phone","Nomor Telepon"]
+  ]);
+ };
+}
+async function renderQRVerifyPage(root){
+ await stopQRScanner();
+ root.innerHTML=`
+ <div class="page-heading"><div><h1>Verifikasi QR Transaksi</h1><p>Pindai QR pada bukti peminjaman atau pengembalian untuk mencocokkan data dengan Firebase.</p></div></div>
+ <div class="qrverify-grid">
+  <section class="qrverify-card"><h3>Pemindai QR Code</h3><p>Gunakan kamera perangkat. Izinkan akses kamera saat browser memintanya. Kamera berjalan pada localhost atau koneksi HTTPS.</p>
+   <div id="qrReader" class="qr-reader"><span class="muted">Kamera belum diaktifkan.</span></div>
+   <div class="qr-action-row"><button class="btn btn-primary" id="qrStartCamera">Aktifkan Kamera</button><button class="btn btn-light" id="qrStopCamera" disabled>Hentikan Kamera</button></div>
+  </section>
+  <section class="qrverify-card"><h3>Verifikasi Manual</h3><p>Jika kamera tidak tersedia, tempelkan teks hasil pemindaian QR Code ke kolom berikut.</p>
+   <textarea id="qrManualInput" class="qr-manual" placeholder="Tempel teks QR Code di sini..."></textarea>
+   <div class="qr-action-row" style="margin-top:10px"><button class="btn btn-primary" id="qrManualVerify">Periksa Transaksi</button><button class="btn btn-outline" id="qrClearResult">Bersihkan</button></div>
+  </section>
+ </div>
+ <section id="qrVerifyResult" class="qr-result"><h4>Belum ada hasil verifikasi</h4><p>Pindai QR atau masukkan teks QR untuk melihat data transaksi yang tersimpan di Firebase.</p></section>
+ <p class="muted" style="font-size:11px;margin-top:12px">Sistem menggunakan ID transaksi pada QR untuk mengambil data terbaru dari Firestore. Informasi pada QR bukan sumber data utama.</p>`;
+ $("#qrManualVerify").onclick=()=>{const v=$("#qrManualInput").value.trim();if(!v)return toast("Tempelkan teks QR terlebih dahulu.",true);verifyTransactionQR(v)};
+ $("#qrClearResult").onclick=()=>{$("#qrManualInput").value="";$("#qrVerifyResult").className="qr-result";$("#qrVerifyResult").innerHTML="<h4>Hasil dibersihkan</h4><p>Silakan pindai atau masukkan QR transaksi berikutnya.</p>"};
+ $("#qrStartCamera").onclick=async()=>{
+  const start=$("#qrStartCamera"),stop=$("#qrStopCamera");start.disabled=true;start.textContent="Menyiapkan kamera...";
+  try{
+   await loadQRScannerLibrary();
+   $("#qrReader").innerHTML="";
+   qrScannerInstance=new Html5Qrcode("qrReader");
+   await qrScannerInstance.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230},aspectRatio:1.0},
+    async decodedText=>{if(qrScannerBusy)return;$("#qrManualInput").value=decodedText;await verifyTransactionQR(decodedText);await stopQRScanner()},()=>{});
+   qrScannerRunning=true;start.textContent="Kamera Aktif";stop.disabled=false;
+  }catch(err){
+   start.disabled=false;start.textContent="Aktifkan Kamera";
+   $("#qrReader").innerHTML=`<span class="muted" style="padding:18px;text-align:center">${esc(err.message||"Kamera tidak dapat diaktifkan. Periksa izin kamera dan koneksi.")}</span>`;
+   toast("Kamera tidak dapat diaktifkan: "+(err.message||"Periksa izin kamera."),true);
+  }
+ };
+ $("#qrStopCamera").onclick=async()=>{await stopQRScanner();const reader=$("#qrReader");if(reader)reader.innerHTML='<span class="muted">Kamera dihentikan.</span>'};
+}
+
 async function renderBarcode(root){const rows=await getRows("copies",true);root.innerHTML=`<div class="page-heading"><div><h1>Barcode / QR Code</h1><p>Buat identitas visual untuk setiap eksemplar buku</p></div></div><div class="panel"><div class="toolbar"><select id="barcodeSelect"><option value="">Pilih kode inventaris</option>${rows.map(x=>`<option value="${esc(x.inventoryCode||x.id)}">${esc(x.inventoryCode||x.id)} · ${esc(x.bookTitle||"")}</option>`).join("")}</select><button class="btn btn-primary" id="makeQR">Buat QR Code</button><button class="btn btn-outline" id="printQR">Cetak</button></div><div class="qr-area" id="qrArea"><span class="muted">Pilih eksemplar, lalu klik Buat QR Code.</span></div></div><p class="muted" style="font-size:11px">QR Code berisi kode inventaris. Untuk menghasilkan barcode 1D, gunakan kode inventaris sebagai teks pada label barcode.</p>`;
  $("#makeQR").onclick=()=>{const v=$("#barcodeSelect").value;if(!v)return toast("Pilih eksemplar terlebih dahulu.",true);$("#qrArea").innerHTML=`<h3>${esc(v)}</h3><div id="qrCanvas"></div><p class="muted">Ruang Baca Fisika · FMIPA Unila</p>`;const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=()=>new QRCode($("#qrCanvas"),{text:v,width:190,height:190,colorDark:"#102f53",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});document.body.appendChild(s)};
  $("#printQR").onclick=()=>window.print();
