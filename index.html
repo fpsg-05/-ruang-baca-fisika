@@ -41,6 +41,8 @@
 .reminder-note{border:1px solid #f0d9ac;background:#fffaf1;border-radius:10px;padding:12px 14px;color:#77521b;font-size:12px;line-height:1.6;margin:14px 0}
 @media(max-width:900px){.reminder-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .action-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.action-row a{text-decoration:none;white-space:nowrap}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-heading h2{margin:0}.panel-heading p{margin:4px 0 0}
+.history-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px 18px;border-top:1px solid #edf1f5}.history-pager-info{font-size:11px;color:var(--muted)}.history-pager-actions{display:flex;align-items:center;gap:7px}.history-pager-actions .btn{padding:7px 11px;font-size:11px}.history-pager select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);font:inherit;font-size:11px}
 @media(max-width:1100px){.sidebar{width:250px}.main{margin-left:250px;width:calc(100% - 250px)}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:28px 24px}}
 @media(max-width:720px){.sidebar{transform:translateX(-100%);width:286px}.sidebar.open{transform:translateX(0);box-shadow:15px 0 40px #071d3540}.main{margin-left:0;width:100%}.topbar{height:76px;padding:0 16px;gap:12px}.mobile-menu{display:block}.top-title h2{font-size:16px}.top-title span{display:none}.admin-meta{display:none}.content{padding:24px 15px}.welcome h1{font-size:22px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:16px;min-height:130px}.stat strong{font-size:24px}.page-heading{align-items:flex-start;flex-direction:column}.report-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.brand{height:85px}.side-foot{padding:13px 20px}}
 
@@ -407,7 +409,7 @@ window.addEventListener("unhandledrejection", function (event) {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, getDoc, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, getDoc, addDoc, setDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 /* ===================== KONFIGURASI FIREBASE =====================
    Ganti nilai di bawah dengan konfigurasi Web App dari Firebase Console.
@@ -583,14 +585,16 @@ async function renderCollectionPage(root,page){
  const cfg=collections[page];if(!cfg){root.innerHTML='<div class="panel empty">Modul belum tersedia.</div>';return}
  const rows=await getRows(page,true);
  const bookCopies=page==="books"?await getRows("copies",true):[];
- root.innerHTML=`<div class="page-heading"><div><h1>${cfg.title}</h1><p>${cfg.sub}</p></div><button class="btn btn-primary" id="addRecord">＋ Tambah Data</button></div><div class="panel"><div class="toolbar"><input id="searchRows" placeholder="Cari data..."><select id="statusFilter"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="lunas">Lunas</option><option value="belum_lunas">Belum lunas</option></select><button class="btn btn-light" id="refreshRows">↻ Muat Ulang</button><button class="btn btn-outline" id="exportRows">Ekspor CSV</button>${page==="books"?'<button class="btn btn-primary" id="importExcelBtn">⇧ Import Excel</button><input id="importExcelInput" type="file" accept=".xlsx,.xls" hidden>':""}</div><div class="table-wrap"><table><thead><tr>${cfg.fields.map(f=>`<th>${esc(f[1])}</th>`).join("")}${page==="books"?"<th>Total Eksemplar</th><th>Tersedia</th>":""}<th>Aksi</th></tr></thead><tbody id="rowsBody"></tbody></table></div><div class="footer-note" id="rowCount"></div></div>`;
+ const phoneQuality=value=>{let n=String(value||"").replace(/\\D/g,"");if(n.startsWith("0"))n="62"+n.slice(1);else if(n.startsWith("8"))n="62"+n;return !String(value||"").trim()?"kosong":/^62\\d{8,13}$/.test(n)?"valid":"invalid"};
+ const phoneStats=page==="members"?{valid:rows.filter(r=>phoneQuality(r.phone)==="valid").length,empty:rows.filter(r=>phoneQuality(r.phone)==="kosong").length,invalid:rows.filter(r=>phoneQuality(r.phone)==="invalid").length}:null;
+ root.innerHTML=`<div class="page-heading"><div><h1>${cfg.title}</h1><p>${cfg.sub}</p></div><button class="btn btn-primary" id="addRecord">＋ Tambah Data</button></div>${page==="members"?`<div class="reminder-stats"><div class="reminder-stat today"><span>Nomor WhatsApp Valid</span><strong>${phoneStats.valid}</strong><small>Siap menerima pengingat</small></div><div class="reminder-stat soon"><span>Nomor Belum Diisi</span><strong>${phoneStats.empty}</strong><small>Perlu dilengkapi</small></div><div class="reminder-stat overdue"><span>Format Nomor Tidak Valid</span><strong>${phoneStats.invalid}</strong><small>Perlu diperiksa kembali</small></div><div class="reminder-stat"><span>Total Anggota</span><strong>${rows.length}</strong><small>Seluruh data anggota</small></div></div><div class="reminder-note">Format nomor yang didukung: 08xxxxxxxxxx, 8xxxxxxxxxx, atau 628xxxxxxxxxx. Sistem akan menyesuaikan nomor lokal menjadi format internasional saat membuka WhatsApp.</div>`:""}<div class="panel"><div class="toolbar"><input id="searchRows" placeholder="Cari data..."><select id="statusFilter"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="lunas">Lunas</option><option value="belum_lunas">Belum lunas</option></select>${page==="members"?'<select id="phoneFilter"><option value="all">Semua kondisi nomor</option><option value="valid">Nomor valid</option><option value="kosong">Belum diisi</option><option value="invalid">Format tidak valid</option></select>':""}<button class="btn btn-light" id="refreshRows">↻ Muat Ulang</button><button class="btn btn-outline" id="exportRows">Ekspor CSV</button>${page==="books"?'<button class="btn btn-primary" id="importExcelBtn">⇧ Import Excel</button><input id="importExcelInput" type="file" accept=".xlsx,.xls" hidden>':""}</div><div class="table-wrap"><table><thead><tr>${cfg.fields.map(f=>`<th>${esc(f[1])}</th>`).join("")}${page==="books"?"<th>Total Eksemplar</th><th>Tersedia</th>":""}${page==="members"?"<th>Validasi WhatsApp</th>":""}<th>Aksi</th></tr></thead><tbody id="rowsBody"></tbody></table></div><div class="footer-note" id="rowCount"></div></div>`;
  const draw=()=>{
-  const q=$("#searchRows").value.toLowerCase(),st=$("#statusFilter").value;
-  const filtered=rows.filter(r=>(!st||r.status===st)&&cfg.fields.some(f=>String(r[f[0]]??"").toLowerCase().includes(q)));
-  $("#rowsBody").innerHTML=filtered.length?filtered.map(r=>`<tr>${cfg.fields.map(f=>`<td>${f[0]==="status"||f[0]==="condition"?fmtStatus(r[f[0]]):esc(f[2]==="date"?dateText(r[f[0]]):r[f[0]]??"-")}</td>`).join("")}${page==="books"?(()=>{const rel=bookCopies.filter(c=>c.bookId===r.id);return `<td>${rel.length}</td><td>${rel.filter(c=>c.status==="tersedia").length}</td>`})():""}<td><div class="actions"><button class="icon-btn" data-edit="${r.id}" title="Edit">✎</button><button class="icon-btn del" data-delete="${r.id}" title="Hapus">⌫</button></div></td></tr>`).join(""):`<tr><td colspan="${cfg.fields.length+(page==="books"?2:0)+1}" class="empty">Data belum tersedia. Klik Tambah Data untuk memulai.</td></tr>`;
+  const q=$("#searchRows").value.toLowerCase(),st=$("#statusFilter").value,phoneFilter=$("#phoneFilter")?.value||"all";
+  const filtered=rows.filter(r=>(!st||r.status===st)&&cfg.fields.some(f=>String(r[f[0]]??"").toLowerCase().includes(q))&&(page!=="members"||phoneFilter==="all"||phoneQuality(r.phone)===phoneFilter));
+  $("#rowsBody").innerHTML=filtered.length?filtered.map(r=>`<tr>${cfg.fields.map(f=>`<td>${f[0]==="status"||f[0]==="condition"?fmtStatus(r[f[0]]):esc(f[2]==="date"?dateText(r[f[0]]):r[f[0]]??"-")}</td>`).join("")}${page==="books"?(()=>{const rel=bookCopies.filter(c=>c.bookId===r.id);return `<td>${rel.length}</td><td>${rel.filter(c=>c.status==="tersedia").length}</td>`})():""}${page==="members"?(()=>{const quality=phoneQuality(r.phone);return `<td>${quality==="valid"?'<span class="pill green">Valid</span>':quality==="kosong"?'<span class="pill amber">Belum diisi</span>':'<span class="pill red">Periksa format</span>'}</td>`})():""}<td><div class="actions">${page==="members"?`<button class="icon-btn" data-detail="${r.id}" title="Detail anggota">▤</button>`:""}<button class="icon-btn" data-edit="${r.id}" title="Edit">✎</button><button class="icon-btn del" data-delete="${r.id}" title="Hapus">⌫</button></div></td></tr>`).join(""):`<tr><td colspan="${cfg.fields.length+(page==="books"?2:0)+(page==="members"?1:0)+1}" class="empty">Data belum tersedia. Klik Tambah Data untuk memulai.</td></tr>`;
   $("#rowCount").textContent=`Menampilkan ${filtered.length} dari ${rows.length} data`;
  };
- draw();$("#searchRows").oninput=draw;$("#statusFilter").onchange=draw;
+ draw();$("#searchRows").oninput=draw;$("#statusFilter").onchange=draw;$("#phoneFilter")?.addEventListener("change",draw);
  $("#addRecord").onclick=()=>page==="books"?openBookForm(null):page==="copies"?openCopyForm(null):openForm(page,null);
  $("#refreshRows").onclick=()=>{invalidate(page);renderCollectionPage(root,page)};
  $("#exportRows").onclick=()=>exportCSV(cfg.title,rows,cfg.fields);
@@ -602,7 +606,24 @@ async function renderCollectionPage(root,page){
    finally{e.target.value=""}
   };
  }
- $("#rowsBody").onclick=e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const rec=rows.find(x=>x.id===edit.dataset.edit);if(page==="books")openBookForm(rec);else if(page==="copies")openCopyForm(rec);else openForm(page,rec)}if(del)confirmDelete(page,del.dataset.delete)};
+ $("#rowsBody").onclick=e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]"),detail=e.target.closest("[data-detail]");if(detail&&page==="members"){const rec=rows.find(x=>x.id===detail.dataset.detail);if(rec)openMemberDetail(rec).catch(err=>toast("Gagal membuka detail anggota: "+err.message,true))}if(edit){const rec=rows.find(x=>x.id===edit.dataset.edit);if(page==="books")openBookForm(rec);else if(page==="copies")openCopyForm(rec);else openForm(page,rec)}if(del)confirmDelete(page,del.dataset.delete)};
+}
+async function openMemberDetail(member){
+ const [loans,returns,fines]=await Promise.all([getRows("loans",true),getRows("returns",true),getRows("fines",true)]);
+ const sameMember=row=>(row.memberId&&row.memberId===member.id)||(row.memberCode&&row.memberCode===member.memberCode)||(!row.memberCode&&row.memberName&&row.memberName===member.name);
+ const memberLoans=loans.filter(sameMember).sort((a,b)=>String(b.loanDate||"").localeCompare(String(a.loanDate||"")));
+ const loanIds=new Set(memberLoans.map(x=>x.id)),loanCodes=new Set(memberLoans.map(x=>x.loanCode).filter(Boolean));
+ const memberReturns=returns.filter(r=>(r.loanId&&loanIds.has(r.loanId))||(r.loanCode&&loanCodes.has(r.loanCode))||sameMember(r));
+ const memberFines=fines.filter(f=>sameMember(f)||(f.loanCode&&loanCodes.has(f.loanCode)));
+ const active=memberLoans.filter(l=>!["dikembalikan","selesai"].includes(String(l.status||"").toLowerCase())&&!memberReturns.some(r=>r.loanCode===l.loanCode||(r.loanId&&r.loanId===l.id)));
+ const unpaid=memberFines.filter(f=>!["lunas","dibayar"].includes(String(f.status||"").toLowerCase()));
+ const totalUnpaid=unpaid.reduce((sum,f)=>sum+Number(f.amount??f.fineAmount??0),0);
+ const phone=String(member.phone||"").trim()||"Belum diisi";
+ const statusPill=member.status==="aktif"?'<span class="pill green">Aktif</span>':'<span class="pill red">Nonaktif</span>';
+ const loanRows=memberLoans.slice(0,8);
+ $("#modalRoot").innerHTML=`<div class="modal-backdrop" id="memberDetailBackdrop"><div class="modal" style="width:min(900px,96vw);max-height:90vh;overflow:auto"><div class="modal-head"><div><h3>Detail Profil Anggota</h3><small class="muted">${esc(member.memberCode||"-")}</small></div><button class="icon-btn" id="closeMemberDetail">✕</button></div><div class="modal-body"><div class="reminder-stats"><div class="reminder-stat"><span>Total Peminjaman</span><strong>${memberLoans.length}</strong></div><div class="reminder-stat soon"><span>Peminjaman Aktif</span><strong>${active.length}</strong></div><div class="reminder-stat today"><span>Pengembalian Tercatat</span><strong>${memberReturns.length}</strong></div><div class="reminder-stat overdue"><span>Total Denda Belum Lunas</span><strong>${rupiah(totalUnpaid)}</strong></div></div><div class="panel" style="padding:14px;margin:12px 0"><h4 style="margin:0 0 12px">Informasi Anggota</h4><div class="form-grid"><div><small class="muted">Nama</small><div><b>${esc(member.name||"-")}</b></div></div><div><small class="muted">NPM / ID Anggota</small><div>${esc(member.memberCode||"-")}</div></div><div><small class="muted">Email</small><div>${esc(member.email||"-")}</div></div><div><small class="muted">Nomor WhatsApp</small><div>${esc(phone)}</div></div><div><small class="muted">Program Studi</small><div>${esc(member.program||"-")}</div></div><div><small class="muted">Status Anggota</small><div>${statusPill}</div></div></div></div><div class="panel" style="padding:14px"><div class="panel-head"><div><h4 style="margin:0">Riwayat Peminjaman</h4><p>Menampilkan maksimal 8 transaksi terbaru</p></div></div><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Judul Buku</th><th>Tanggal Pinjam</th><th>Jatuh Tempo</th><th>Status</th></tr></thead><tbody>${loanRows.length?loanRows.map(l=>`<tr><td>${esc(l.loanCode||"-")}</td><td>${esc(l.bookTitle||"-")}</td><td>${dateText(l.loanDate)}</td><td>${dateText(l.dueDate)}</td><td>${fmtStatus(effectiveLoanStatus(l))}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada riwayat peminjaman.</td></tr>'}</tbody></table></div></div><div class="muted" style="font-size:11px;margin-top:10px">Ringkasan berdasarkan data transaksi yang tersimpan di Firestore. Denda dihitung dari koleksi Denda yang belum berstatus lunas.</div></div><div class="modal-foot"><button class="btn btn-outline" id="closeMemberDetailBottom">Tutup</button></div></div></div>`;
+ $("#closeMemberDetail").onclick=$("#closeMemberDetailBottom").onclick=closeModal;
+ $("#memberDetailBackdrop").onclick=e=>{if(e.target.id==="memberDetailBackdrop")closeModal()};
 }
 async function nextSequence(collectionName,field,prefix,width){
  const rows=await getRows(collectionName,true);
@@ -1073,6 +1094,20 @@ async function renderRemindersPage(root){
   </div>
   <div class="table-wrap"><table><thead><tr><th>Kode Pinjam</th><th>Peminjam</th><th>Judul Buku</th><th>Eksemplar</th><th>Batas Kembali</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="reminderRows"></tbody></table></div>
   <div class="footer-note" id="reminderCount">${shown.length} transaksi membutuhkan perhatian</div>
+ </div>
+ <div class="reminder-stats" style="margin-top:18px">
+  <div class="reminder-stat"><span>WhatsApp Dibuka</span><strong id="historyOpenedStat">0</strong><small>Pesan sudah disiapkan</small></div>
+  <div class="reminder-stat today"><span>Dikonfirmasi Terkirim</span><strong id="historySentStat">0</strong><small>Konfirmasi manual admin</small></div>
+  <div class="reminder-stat overdue"><span>Belum Dikonfirmasi</span><strong id="historyPendingStat">0</strong><small>WhatsApp dibuka, belum ditandai terkirim</small></div>
+  <div class="reminder-stat soon"><span>Nomor Tidak Tersedia</span><strong id="historyNoPhoneStat">0</strong><small>Anggota perlu melengkapi nomor</small></div>
+ </div>
+ <div class="reminder-note">Angka statistik mengikuti catatan riwayat yang tersimpan. Status terkirim merupakan konfirmasi manual admin, bukan verifikasi otomatis dari WhatsApp. Jumlah nomor tidak tersedia dihitung dari peminjaman aktif yang membutuhkan pengingat.</div>
+ <div class="panel" style="margin-top:18px">
+  <div class="panel-heading"><div><h2>Riwayat Pengingat</h2><p class="muted">Riwayat tersimpan di Firebase agar dapat diakses dari browser admin lain.</p></div><button class="btn btn-outline" id="reminderHistoryExport">Ekspor Hasil Filter</button></div>
+  <div class="toolbar" style="margin:14px 0"><input id="historySearch" placeholder="Cari nama, NPM, kode pinjam, atau judul buku..."><select id="historyStatusFilter"><option value="all">Semua status</option><option value="opened">WhatsApp dibuka</option><option value="sent">Dikonfirmasi terkirim</option></select><label class="muted" for="historyDateFrom">Dari</label><input id="historyDateFrom" type="date" aria-label="Tanggal awal riwayat"><label class="muted" for="historyDateTo">Sampai</label><input id="historyDateTo" type="date" aria-label="Tanggal akhir riwayat"><button class="btn btn-light btn-sm" id="historyFilterReset">Reset</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Peminjam</th><th>Buku</th><th>Batas Kembali</th><th>Status Pengingat</th><th>Aksi</th></tr></thead><tbody id="reminderHistoryRows"></tbody></table></div>
+  <div class="footer-note" id="reminderHistoryCount">Memuat riwayat pengingat...</div>
+  <div class="history-pager"><span class="history-pager-info" id="historyPagerInfo">Halaman 1</span><div class="history-pager-actions"><label class="muted" for="historyPageSize">Baris:</label><select id="historyPageSize" aria-label="Jumlah riwayat per halaman"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select><button class="btn btn-outline" id="historyPrev" type="button">Sebelumnya</button><button class="btn btn-outline" id="historyNext" type="button">Berikutnya</button></div></div>
  </div>`;
  const statusLabel=x=>{
   const kind=classify(x);
@@ -1086,6 +1121,116 @@ async function renderRemindersPage(root){
   const status=kind==="terlambat"?`sudah terlambat ${dayDiff(x.dueDate,today)} hari`:
    kind==="hari_ini"?"jatuh tempo hari ini":`akan jatuh tempo dalam ${dayDiff(today,x.dueDate)} hari`;
   return `Yth. ${x.memberName||"Anggota Ruang Baca Fisika"},\n\nKami mengingatkan bahwa buku "${x.bookTitle||"-"}" (kode eksemplar: ${x.inventoryCode||"-"}) ${status}. Batas pengembalian: ${dateText(x.dueDate)}.\n\nMohon segera mengembalikan buku ke Ruang Baca Fisika FMIPA Universitas Lampung. Jika sudah dikembalikan, silakan abaikan pesan ini.\n\nTerima kasih.`;
+ };
+ const HISTORY_KEY="rbf_reminder_history_v1";
+ let cloudHistoryAvailable=true;
+ const readLocalHistory=()=>{
+  try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");}
+  catch(err){console.warn("Riwayat lokal tidak dapat dibaca",err);return [];}
+ };
+ const saveLocalHistory=items=>{
+  try{localStorage.setItem(HISTORY_KEY,JSON.stringify(items));return true;}
+  catch(err){console.warn("Riwayat lokal tidak dapat disimpan",err);return false;}
+ };
+ let historyItems=readLocalHistory();
+ const safeHistoryDocId=key=>String(key).replaceAll("/","_").replaceAll("\\","_");
+ const saveCloudHistory=async item=>{
+  try{
+   const {key,...payload}=item;
+   await setDoc(doc(db,"reminderHistory",safeHistoryDocId(key)),{...payload,key,updatedAt:item.updatedAt||new Date().toISOString()},{merge:true});
+   cloudHistoryAvailable=true;
+   return true;
+  }catch(err){
+   cloudHistoryAvailable=false;
+   console.warn("Riwayat belum tersinkron ke Firestore:",err);
+   return false;
+  }
+ };
+ const syncHistoryFromCloud=async()=>{
+  try{
+   const remote=await getRows("reminderHistory",true);
+   const merged=new Map();
+   [...historyItems,...remote].forEach(item=>{
+    if(!item.key)return;
+    const old=merged.get(item.key);
+    const oldTime=Date.parse(old?.updatedAt||old?.sentAt||old?.openedAt||0)||0;
+    const newTime=Date.parse(item.updatedAt||item.sentAt||item.openedAt||0)||0;
+    if(!old||newTime>=oldTime)merged.set(item.key,item);
+   });
+   historyItems=[...merged.values()].sort((a,b)=>(Date.parse(b.updatedAt||b.openedAt||0)||0)-(Date.parse(a.updatedAt||a.openedAt||0)||0));
+   saveLocalHistory(historyItems);
+   const pending=historyItems.filter(item=>!remote.some(r=>r.key===item.key));
+   const results=await Promise.all(pending.map(saveCloudHistory));
+   if(results.every(Boolean))cloudHistoryAvailable=true;
+  }catch(err){
+   cloudHistoryAvailable=false;
+   console.warn("Riwayat Firebase belum dapat dibaca:",err);
+  }
+ };
+ const historyId=x=>`${x.id||x.loanCode||"loan"}_${x.dueDate||""}`;
+ const upsertHistory=async(loan,status)=>{
+  const key=historyId(loan),now=new Date().toISOString();
+  const index=historyItems.findIndex(item=>item.key===key);
+  const old=index>=0?historyItems[index]:{};
+  const entry={
+   ...old,key,loanId:loan.id||"",loanCode:loan.loanCode||"",
+   memberName:loan.memberName||"",memberCode:loan.memberCode||"",
+   bookTitle:loan.bookTitle||"",inventoryCode:loan.inventoryCode||"",
+   dueDate:loan.dueDate||"",phone:phoneFor(loan),status,
+   openedAt:old.openedAt||(status==="opened"?now:null),
+   sentAt:status==="sent"?now:(old.sentAt||null),updatedAt:now
+  };
+  if(index>=0)historyItems[index]=entry;else historyItems.unshift(entry);
+  saveLocalHistory(historyItems);
+  drawHistory();
+  const synced=await saveCloudHistory(entry);
+  drawHistory();
+  if(!synced)toast("Riwayat tersimpan di browser, tetapi gagal disinkronkan ke Firebase. Periksa Firestore Rules.",true);
+ };
+ let filteredHistoryItems=[];
+ let historyPage=1;
+ const drawHistory=()=>{
+  const items=historyItems;
+  const opened=items.filter(item=>item.openedAt).length;
+  const sent=items.filter(item=>item.status==="sent").length;
+  const pending=items.filter(item=>item.openedAt&&item.status!=="sent").length;
+  const noPhone=active.filter(loan=>classify(loan)!=="aman"&&!whatsappNumber(loan)).length;
+  $("#historyOpenedStat").textContent=opened;
+  $("#historySentStat").textContent=sent;
+  $("#historyPendingStat").textContent=pending;
+  $("#historyNoPhoneStat").textContent=noPhone;
+  const body=$("#reminderHistoryRows");
+  if(!body)return;
+  const query=($("#historySearch")?.value||"").trim().toLowerCase();
+  const statusFilter=$("#historyStatusFilter")?.value||"all";
+  const dateFrom=$("#historyDateFrom")?.value||"";
+  const dateTo=$("#historyDateTo")?.value||"";
+  filteredHistoryItems=items.filter(item=>{
+   const stamp=item.sentAt||item.openedAt||item.updatedAt||"";
+   const date=stamp?new Date(stamp).toLocaleDateString("sv-SE"):"";
+   const textMatch=[item.loanCode,item.memberName,item.memberCode,item.bookTitle,item.inventoryCode].some(value=>String(value||"").toLowerCase().includes(query));
+   const statusMatch=statusFilter==="all"||item.status===statusFilter;
+   const fromMatch=!dateFrom||(date&&date>=dateFrom);
+   const toMatch=!dateTo||(date&&date<=dateTo);
+   return textMatch&&statusMatch&&fromMatch&&toMatch;
+  });
+  const pageSize=Math.max(1,Number($("#historyPageSize")?.value||25));
+  const pageCount=Math.max(1,Math.ceil(filteredHistoryItems.length/pageSize));
+  historyPage=Math.min(Math.max(1,historyPage),pageCount);
+  const pageItems=filteredHistoryItems.slice((historyPage-1)*pageSize,historyPage*pageSize);
+  body.innerHTML=pageItems.length?pageItems.map(item=>{
+   const status=item.status==="sent"?'<span class="pill green">Dikonfirmasi terkirim</span>':'<span class="pill amber">WhatsApp dibuka</span>';
+   const stamp=item.sentAt||item.openedAt||item.updatedAt;
+   const time=stamp?new Date(stamp).toLocaleString("id-ID"):"-";
+   return `<tr><td>${esc(time)}</td><td>${esc(item.memberName||"-")}<br><span class="muted">${esc(item.memberCode||"")}</span></td><td>${esc(item.bookTitle||"-")}</td><td>${dateText(item.dueDate)}</td><td>${status}</td><td>${item.status==="sent"?'<span class="muted">Selesai</span>':`<button class="btn btn-sm btn-outline" data-reminder-sent="${esc(item.key)}">Tandai Terkirim</button>`}</td></tr>`;
+  }).join(""):'<tr><td colspan="6" class="empty">Tidak ada riwayat yang sesuai dengan filter.</td></tr>';
+  const syncLabel=cloudHistoryAvailable?"Tersinkron dengan Firebase":"Belum tersinkron ke Firebase";
+  const first=filteredHistoryItems.length?(historyPage-1)*pageSize+1:0;
+  const last=Math.min(historyPage*pageSize,filteredHistoryItems.length);
+  $("#reminderHistoryCount").textContent=`Menampilkan ${filteredHistoryItems.length} dari ${items.length} catatan · ${syncLabel}`;
+  $("#historyPagerInfo").textContent=`Menampilkan ${first}-${last} · Halaman ${historyPage} dari ${pageCount}`;
+  $("#historyPrev").disabled=historyPage<=1;
+  $("#historyNext").disabled=historyPage>=pageCount;
  };
  const draw=()=>{
   const q=$("#reminderSearch").value.toLowerCase(),f=$("#reminderFilter").value;
@@ -1103,7 +1248,7 @@ async function renderRemindersPage(root){
    <td>${esc(x.memberName||"-")}<br><span class="muted">${esc(x.memberCode||"")}</span></td>
    <td>${esc(x.bookTitle||"-")}</td><td>${esc(x.inventoryCode||"-")}</td>
    <td>${dateText(x.dueDate)}</td><td>${statusLabel(x)}</td>
-   <td><div class="action-row"><button class="btn btn-outline btn-sm" data-reminder-print="${esc(x.id)}">Cetak Bukti</button>${number?`<a class="btn btn-sm btn-primary" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:`<span class="muted" title="Nomor telepon anggota belum tersedia atau tidak valid">Nomor tidak ada</span>`}</div></td>
+   <td><div class="action-row"><button class="btn btn-outline btn-sm" data-reminder-print="${esc(x.id)}">Cetak Bukti</button>${number?`<a class="btn btn-sm btn-primary" data-reminder-wa="${esc(x.id)}" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:`<span class="muted" title="Nomor telepon anggota belum tersedia atau tidak valid">Nomor tidak ada</span>`}</div></td>
   </tr>`;
   }).join(""):'<tr><td colspan="7" class="empty">Tidak ada transaksi pada kategori ini.</td></tr>';
   $("#reminderCount").textContent=`Menampilkan ${rows.length} dari ${active.length} peminjaman aktif`;
@@ -1111,10 +1256,57 @@ async function renderRemindersPage(root){
  draw();
  $("#reminderSearch").oninput=draw;
  $("#reminderFilter").onchange=draw;
- $("#reminderRows").onclick=e=>{
-  const b=e.target.closest("[data-reminder-print]");if(!b)return;
+ $("#reminderRows").onclick=async e=>{
+  const wa=e.target.closest("[data-reminder-wa]");
+  if(wa){
+   const loan=active.find(x=>x.id===wa.dataset.reminderWa);
+   if(loan)await upsertHistory(loan,"opened");
+   return;
+  }
+  const b=e.target.closest("[data-reminder-print]");
+  if(!b)return;
   const loan=active.find(x=>x.id===b.dataset.reminderPrint);
   if(loan)printTransactionReceipt("loan",{...loan,status:effectiveLoanStatus(loan)});
+ };
+ $("#reminderHistoryRows").onclick=async e=>{
+  const b=e.target.closest("[data-reminder-sent]");
+  if(!b)return;
+  const item=historyItems.find(x=>x.key===b.dataset.reminderSent);
+  if(!item)return;
+  const now=new Date().toISOString();
+  item.status="sent";item.sentAt=now;item.updatedAt=now;
+  saveLocalHistory(historyItems);
+  drawHistory();
+  const synced=await saveCloudHistory(item);
+  drawHistory();
+  toast(synced?"Status pengingat tersimpan dan tersinkron ke Firebase.":"Status tersimpan di browser, tetapi gagal disinkronkan ke Firebase.",!synced);
+ };
+ ["historySearch","historyStatusFilter","historyDateFrom","historyDateTo"].forEach(id=>{
+  const el=$("#"+id);if(!el)return;
+  el.addEventListener(id==="historySearch"?"input":"change",()=>{historyPage=1;drawHistory()});
+ });
+ $("#historyPageSize").onchange=()=>{historyPage=1;drawHistory()};
+ $("#historyPrev").onclick=()=>{historyPage=Math.max(1,historyPage-1);drawHistory()};
+ $("#historyNext").onclick=()=>{historyPage+=1;drawHistory()};
+ $("#historyFilterReset").onclick=()=>{
+  $("#historySearch").value="";$("#historyStatusFilter").value="all";
+  $("#historyDateFrom").value="";$("#historyDateTo").value="";historyPage=1;drawHistory();
+ };
+ drawHistory();
+ await syncHistoryFromCloud();
+ drawHistory();
+ $("#reminderHistoryExport").onclick=()=>{
+  const items=filteredHistoryItems.map(item=>({
+   loanCode:item.loanCode,memberName:item.memberName,memberCode:item.memberCode,
+   bookTitle:item.bookTitle,inventoryCode:item.inventoryCode,dueDate:item.dueDate,
+   status:item.status==="sent"?"Dikonfirmasi terkirim":"WhatsApp dibuka",
+   openedAt:item.openedAt||"",sentAt:item.sentAt||"",phone:item.phone||""
+  }));
+  exportCSV("riwayat_pengingat_whatsapp",items,[
+   ["loanCode","Kode Peminjaman"],["memberName","Nama Peminjam"],["memberCode","NPM"],
+   ["bookTitle","Judul Buku"],["inventoryCode","Kode Eksemplar"],["dueDate","Batas Kembali"],
+   ["status","Status Pengingat"],["openedAt","Waktu WhatsApp Dibuka"],["sentAt","Waktu Dikonfirmasi Terkirim"],["phone","Nomor Telepon"]
+  ]);
  };
  $("#reminderRefresh").onclick=()=>{invalidate("loans","members");renderRemindersPage(root)};
  $("#reminderExport").onclick=()=>{
