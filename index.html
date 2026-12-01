@@ -323,6 +323,10 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif}
           <button data-page="categories"><span>◇</span>Kategori</button>
           <button data-page="authors"><span>✎</span>Penulis</button>
           <button data-page="publishers"><span>▣</span>Penerbit</button>
+          <div class="nav-subgroup-label">Data Skripsi</div>
+          <button data-page="thesis-energy"><span>▧</span>KBK Energi dan Lingkungan</button>
+          <button data-page="thesis-material"><span>▧</span>KBK Material</button>
+          <button data-page="thesis-instrumentation"><span>▧</span>KBK Instrumentasi</button>
         </div>
       </div>
       <div class="nav-group">
@@ -498,7 +502,7 @@ const collections = {
  fines:{title:"Denda",sub:"Pantau dan kelola pembayaran denda",fields:[["fineCode","Kode Denda","text",true],["loanCode","Kode Peminjaman","text"],["memberName","Nama Anggota","text",true],["amount","Jumlah Denda (Rp)","number",true],["status","Status Pembayaran","select",true,["belum_lunas","lunas"]],["paidDate","Tanggal Pembayaran","date"]]}
 };
 const pageMeta={
- dashboard:["Dashboard","Ringkasan aktivitas perpustakaan"],books:["Data Buku","Kelola koleksi buku"],addbook:["Tambah Buku","Tambahkan judul buku baru"],categories:["Kategori","Kelola kategori koleksi"],authors:["Penulis","Kelola data penulis"],publishers:["Penerbit","Kelola data penerbit"],copies:["Data Eksemplar","Kelola inventaris fisik"],barcode:["Barcode / QR Code","Buat kode identifikasi eksemplar"],conditions:["Kondisi Buku","Pantau kondisi inventaris"],members:["Data Anggota","Kelola anggota perpustakaan"],loans:["Peminjaman","Kelola transaksi peminjaman"],returns:["Pengembalian","Kelola transaksi pengembalian"],qrverify:["Verifikasi QR Transaksi","Periksa data transaksi melalui Firebase"],reminders:["Pengingat Pengembalian","Pantau buku yang mendekati atau melewati batas pengembalian"],fines:["Denda","Kelola denda anggota"],reports:["Laporan","Rekapitulasi data perpustakaan"],settings:["Pengaturan","Konfigurasi sistem perpustakaan"]
+ dashboard:["Dashboard","Ringkasan aktivitas perpustakaan"],books:["Data Buku","Kelola koleksi buku"],addbook:["Tambah Buku","Tambahkan judul buku baru"],categories:["Kategori","Kelola kategori koleksi"],authors:["Penulis","Kelola data penulis"],publishers:["Penerbit","Kelola data penerbit"],copies:["Data Eksemplar","Kelola inventaris fisik"],barcode:["Barcode / QR Code","Buat kode identifikasi eksemplar"],conditions:["Kondisi Buku","Pantau kondisi inventaris"],members:["Data Anggota","Kelola anggota perpustakaan"],loans:["Peminjaman","Kelola transaksi peminjaman"],returns:["Pengembalian","Kelola transaksi pengembalian"],qrverify:["Verifikasi QR Transaksi","Periksa data transaksi melalui Firebase"],reminders:["Pengingat Pengembalian","Pantau buku yang mendekati atau melewati batas pengembalian"],fines:["Denda","Kelola denda anggota"],reports:["Laporan","Rekapitulasi data perpustakaan"],"thesis-energy":["Data Skripsi · KBK Energi dan Lingkungan","Koleksi skripsi Kelompok Bidang Keahlian Energi dan Lingkungan"],"thesis-material":["Data Skripsi · KBK Material","Koleksi skripsi Kelompok Bidang Keahlian Material"],"thesis-instrumentation":["Data Skripsi · KBK Instrumentasi","Koleksi skripsi Kelompok Bidang Keahlian Instrumentasi"],settings:["Pengaturan","Konfigurasi sistem perpustakaan"]
 };
 let currentPage="dashboard",cache={},activeUser=null,modalEditing=null;
 
@@ -524,6 +528,7 @@ async function renderPage(){
  if(currentPage==="fines"){await renderFinePage(root);return}
  if(currentPage==="conditions"){await renderConditions(root);return}
  if(currentPage==="reports"){await renderReports(root);return}
+ if(currentPage.startsWith("thesis-")){await renderTheses(root,currentPage);return}
  if(currentPage==="settings"){renderSettings(root);return}
  await renderCollectionPage(root,currentPage);
 }
@@ -1363,8 +1368,128 @@ async function renderBarcode(root){const rows=await getRows("copies",true);root.
  $("#makeQR").onclick=()=>{const v=$("#barcodeSelect").value;if(!v)return toast("Pilih eksemplar terlebih dahulu.",true);$("#qrArea").innerHTML=`<h3>${esc(v)}</h3><div id="qrCanvas"></div><p class="muted">Ruang Baca Fisika · FMIPA Unila</p>`;const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=()=>new QRCode($("#qrCanvas"),{text:v,width:190,height:190,colorDark:"#102f53",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});document.body.appendChild(s)};
  $("#printQR").onclick=()=>window.print();
 }
-async function renderReports(root){const [books,copies,members,loans,returns,fines]=await Promise.all(["books","copies","members","loans","returns","fines"].map(n=>getRows(n,true)));const unpaid=fines.filter(x=>x.status!=="lunas").reduce((s,x)=>s+Number(x.amount||0),0);root.innerHTML=`<div class="page-heading"><div><h1>Laporan Perpustakaan</h1><p>Ringkasan data dan ekspor laporan</p></div></div><div class="report-grid"><div class="report-card"><h3>Laporan Koleksi Buku</h3><p>Daftar seluruh judul buku yang tersimpan di sistem.</p><b>${books.length} judul buku</b><p><button class="btn btn-light" id="rBooks">Unduh CSV</button></p></div><div class="report-card"><h3>Laporan Inventaris</h3><p>Daftar eksemplar dan status ketersediaannya.</p><b>${copies.length} eksemplar</b><p><button class="btn btn-light" id="rCopies">Unduh CSV</button></p></div><div class="report-card"><h3>Laporan Anggota</h3><p>Data anggota perpustakaan yang terdaftar.</p><b>${members.length} anggota</b><p><button class="btn btn-light" id="rMembers">Unduh CSV</button></p></div><div class="report-card"><h3>Laporan Peminjaman</h3><p>Riwayat transaksi peminjaman buku.</p><b>${loans.length} transaksi</b><p><button class="btn btn-light" id="rLoans">Unduh CSV</button></p></div><div class="report-card"><h3>Laporan Pengembalian</h3><p>Riwayat pengembalian buku.</p><b>${returns.length} transaksi</b><p><button class="btn btn-light" id="rReturns">Unduh CSV</button></p></div><div class="report-card"><h3>Laporan Denda</h3><p>Total denda yang belum dilunasi.</p><b>${rupiah(unpaid)}</b><p><button class="btn btn-light" id="rFines">Unduh CSV</button></p></div></div>`;
+// ===================== MODUL DATA SKRIPSI =====================
+const THESIS_COLUMNS=["Judul Skripsi","Nama Mahasiswa","NPM","Jurusan","Fakultas","KBK","Tahun"];
+const THESIS_GROUPS=["Energi dan Lingkungan","Material","Instrumentasi"];
+function thesisKBK(value){
+ const v=String(value||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+ if(v.includes("energi")||v.includes("lingkungan"))return "Energi dan Lingkungan";
+ if(v.includes("material"))return "Material";
+ if(v.includes("instrumentasi"))return "Instrumentasi";
+ return "";
+}
+function thesisHeader(value){return String(value??"").trim().toLowerCase().replace(/[ _-]+/g," ")}
+async function renderTheses(root,page){
+ const rows=await getRows("theses",true);
+ const preset=page==="thesis-energy"?THESIS_GROUPS[0]:page==="thesis-material"?THESIS_GROUPS[1]:THESIS_GROUPS[2];
+ root.innerHTML=`<div class="page-heading"><div><h1>Data Skripsi · ${esc(preset)}</h1><p>Kelola koleksi skripsi berdasarkan Kelompok Bidang Keahlian (KBK).</p></div><div class="action-row"><button class="btn btn-outline" id="thesisTemplate">Unduh Template Excel</button><button class="btn btn-primary" id="thesisImportBtn">⇧ Import Excel</button><input id="thesisImportFile" type="file" accept=".xlsx,.xls" hidden></div></div>
+ <div class="reminder-stats"><div class="reminder-stat"><span>Total Skripsi</span><strong>${rows.length}</strong><small>Seluruh koleksi</small></div>${THESIS_GROUPS.map((g,i)=>`<div class="reminder-stat ${i===0?'today':i===1?'soon':'overdue'}"><span>KBK ${esc(g)}</span><strong>${rows.filter(r=>r.kbk===g).length}</strong><small>Data tersimpan</small></div>`).join("")}</div>
+ <div class="panel"><div class="toolbar"><input id="thesisSearch" placeholder="Cari judul, nama mahasiswa, atau NPM"><select id="thesisKBKFilter"><option value="">Semua KBK</option>${THESIS_GROUPS.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join("")}</select><select id="thesisYearFilter"><option value="">Semua Tahun</option>${[...new Set(rows.map(r=>String(r.tahun||"")))].filter(Boolean).sort().reverse().map(y=>`<option>${esc(y)}</option>`).join("")}</select><button class="btn btn-light" id="thesisRefresh">↻ Muat Ulang</button><button class="btn btn-outline" id="thesisExport">Ekspor CSV</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Kode Skripsi</th><th>Judul Skripsi</th><th>Nama Mahasiswa</th><th>NPM</th><th>Jurusan</th><th>Fakultas</th><th>KBK</th><th>Tahun</th><th>Aksi</th></tr></thead><tbody id="thesisRows"></tbody></table></div><div class="footer-note" id="thesisCount"></div></div>
+ <div class="reminder-note" style="margin-top:12px">Format Excel wajib menggunakan tujuh kolom: ${THESIS_COLUMNS.join(", ")}. Sistem mengelompokkan data secara otomatis berdasarkan kolom KBK.</div>`;
+ const draw=()=>{
+  const q=$("#thesisSearch").value.trim().toLowerCase(),g=$("#thesisKBKFilter").value||preset,y=$("#thesisYearFilter").value;
+  const filtered=rows.filter(r=>(!g||r.kbk===g)&&(!y||String(r.tahun)===y)&&[r.judul,r.namaMahasiswa,r.npm,r.jurusan,r.fakultas,r.kbk,r.tahun,r.thesisCode].some(v=>String(v||"").toLowerCase().includes(q))).sort((a,b)=>String(b.tahun||"").localeCompare(String(a.tahun||""))||String(a.judul||"").localeCompare(String(b.judul||"")));
+  $("#thesisRows").innerHTML=filtered.length?filtered.map(r=>`<tr><td>${esc(r.thesisCode||"-")}</td><td>${esc(r.judul||"-")}</td><td>${esc(r.namaMahasiswa||"-")}</td><td>${esc(r.npm||"-")}</td><td>${esc(r.jurusan||"-")}</td><td>${esc(r.fakultas||"-")}</td><td>${esc(r.kbk||"-")}</td><td>${esc(r.tahun||"-")}</td><td><button class="icon-btn del" data-thesis-delete="${esc(r.id)}" title="Hapus">⌫</button></td></tr>`).join(""):'<tr><td colspan="9" class="empty">Belum ada data skripsi yang sesuai.</td></tr>';
+  $("#thesisCount").textContent=`Menampilkan ${filtered.length} dari ${rows.length} data skripsi`;
+  return filtered;
+ };
+ $("#thesisKBKFilter").value=preset;draw();["thesisSearch","thesisKBKFilter","thesisYearFilter"].forEach(id=>$("#"+id).addEventListener(id==="thesisSearch"?"input":"change",draw));
+ $("#thesisRefresh").onclick=()=>{invalidate("theses");renderTheses(root,page)};
+ $("#thesisTemplate").onclick=async()=>{try{const X=await loadXLSXLibrary();const ws=X.utils.aoa_to_sheet([THESIS_COLUMNS]);ws["!cols"]=[{wch:45},{wch:28},{wch:18},{wch:22},{wch:24},{wch:24},{wch:12}];const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Data Skripsi");X.writeFile(wb,"Template_Data_Skripsi_Ruang_Baca_Fisika.xlsx")}catch(e){toast(e.message,true)}};
+ $("#thesisImportBtn").onclick=()=>$("#thesisImportFile").click();
+ $("#thesisImportFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{
+  const X=await loadXLSXLibrary(),wb=X.read(await file.arrayBuffer(),{type:"array"}),sheet=wb.Sheets[wb.SheetNames[0]],matrix=X.utils.sheet_to_json(sheet,{header:1,defval:"",raw:false});
+  const hi=matrix.findIndex(row=>THESIS_COLUMNS.every(c=>row.some(v=>thesisHeader(v)===thesisHeader(c))));
+  if(hi<0)throw new Error("Header Excel tidak sesuai. Gunakan tujuh kolom pada template Data Skripsi.");
+  const header=matrix[hi].map(thesisHeader),idx=Object.fromEntries(THESIS_COLUMNS.map(c=>[c,header.indexOf(thesisHeader(c))]));
+  const parsed=[],bad=[];
+  matrix.slice(hi+1).forEach((row,i)=>{if(!row.some(v=>String(v??"").trim()))return;const get=c=>String(row[idx[c]]??"").trim();const item={judul:get("Judul Skripsi"),namaMahasiswa:get("Nama Mahasiswa"),npm:get("NPM").replace(/\.0$/,""),jurusan:get("Jurusan"),fakultas:get("Fakultas"),kbk:thesisKBK(get("KBK")),tahun:get("Tahun")};const missing=["judul","namaMahasiswa","npm","jurusan","fakultas","kbk","tahun"].filter(k=>!item[k]);if(missing.length){bad.push(`Baris ${hi+i+2}: data wajib kosong atau KBK tidak dikenal`);return}if(!/^\d{4}$/.test(item.tahun)){bad.push(`Baris ${hi+i+2}: Tahun harus empat digit`);return}parsed.push(item)});
+  if(!parsed.length)throw new Error("Tidak ada baris valid untuk diimpor. "+bad.slice(0,3).join("; "));
+  const existing=await getRows("theses",true),keys=new Set(existing.map(r=>(String(r.npm||"").trim().toLowerCase()+"|"+String(r.judul||"").trim().toLowerCase()))),batchKeys=new Set(),accepted=[];
+  parsed.forEach(x=>{const k=x.npm.toLowerCase()+"|"+x.judul.toLowerCase();if(keys.has(k)||batchKeys.has(k))bad.push(`Duplikat dilewati: ${x.namaMahasiswa} (${x.npm})`);else{batchKeys.add(k);accepted.push(x)}});
+  if(!accepted.length)throw new Error("Semua baris merupakan duplikat atau tidak valid. "+bad.slice(0,3).join("; "));
+  const ok=confirm(`Pratinjau impor Data Skripsi\n\nBaris siap disimpan: ${accepted.length}\nKBK Energi dan Lingkungan: ${accepted.filter(x=>x.kbk===THESIS_GROUPS[0]).length}\nKBK Material: ${accepted.filter(x=>x.kbk===THESIS_GROUPS[1]).length}\nKBK Instrumentasi: ${accepted.filter(x=>x.kbk===THESIS_GROUPS[2]).length}\nBaris dilewati: ${bad.length}\n\nLanjutkan menyimpan ke Firebase?`);
+  if(!ok)return;
+  let seq=await nextSequence("theses","thesisCode","SKR-",6);
+  for(let offset=0;offset<accepted.length;offset+=450){
+   const batch=writeBatch(db),chunk=accepted.slice(offset,offset+450);
+   chunk.forEach(x=>{const ref=doc(collection(db,"theses"));batch.set(ref,{...x,thesisCode:seq,createdAt:serverTimestamp(),createdBy:activeUser?.email||"admin"});const n=Number(seq.replace("SKR-",""))+1;seq="SKR-"+String(n).padStart(6,"0")});
+   await batch.commit();
+  }
+  invalidate("theses");toast(`${accepted.length} data skripsi berhasil diimpor. ${bad.length} baris dilewati.`);await renderTheses(root,page);
+ }catch(err){toast("Import gagal: "+err.message,true)}finally{e.target.value=""}};
+ $("#thesisExport").onclick=()=>{const data=draw();const fields=[ ["thesisCode","Kode Skripsi"],["judul","Judul Skripsi"],["namaMahasiswa","Nama Mahasiswa"],["npm","NPM"],["jurusan","Jurusan"],["fakultas","Fakultas"],["kbk","KBK"],["tahun","Tahun"] ];const csv="\uFEFF"+[fields.map(f=>f[1]),...data.map(r=>fields.map(f=>String(r[f[0]]??"").replaceAll('"','""')))].map(a=>a.map(v=>`"${v}"`).join(";")).join("\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data_skripsi_ruang_baca_fisika.csv";a.click();URL.revokeObjectURL(a.href)};
+ $("#thesisRows").onclick=async e=>{const b=e.target.closest("[data-thesis-delete]");if(!b)return;const item=rows.find(r=>r.id===b.dataset.thesisDelete);if(!item||!confirm(`Hapus data skripsi ${item.thesisCode||item.judul}?`))return;try{await deleteDoc(doc(db,"theses",item.id));invalidate("theses");toast("Data skripsi berhasil dihapus.");await renderTheses(root,page)}catch(err){toast("Gagal menghapus: "+err.message,true)}};
+}
+
+async function renderReports(root){
+ const [books,copies,members,loans,returns,fines]=await Promise.all(["books","copies","members","loans","returns","fines"].map(n=>getRows(n,true)));
+ const unpaid=fines.filter(x=>x.status!=="lunas").reduce((s,x)=>s+Number(x.amount||0),0);
+ root.innerHTML=`<div class="page-heading"><div><h1>Laporan Perpustakaan</h1><p>Ringkasan data dan ekspor laporan</p></div></div>
+ <div class="report-grid">
+ <div class="report-card"><h3>Laporan Koleksi Buku</h3><p>Daftar seluruh judul buku yang tersimpan di sistem.</p><b>${books.length} judul buku</b><p><button class="btn btn-light" id="rBooks">Unduh CSV</button></p></div>
+ <div class="report-card"><h3>Laporan Inventaris</h3><p>Daftar eksemplar dan status ketersediaannya.</p><b>${copies.length} eksemplar</b><p><button class="btn btn-light" id="rCopies">Unduh CSV</button></p></div>
+ <div class="report-card"><h3>Laporan Anggota</h3><p>Data anggota perpustakaan yang terdaftar.</p><b>${members.length} anggota</b><p><button class="btn btn-light" id="rMembers">Unduh CSV</button></p></div>
+ <div class="report-card"><h3>Laporan Peminjaman</h3><p>Riwayat transaksi peminjaman buku.</p><b>${loans.length} transaksi</b><p><button class="btn btn-light" id="rLoans">Unduh CSV</button></p></div>
+ <div class="report-card"><h3>Laporan Pengembalian</h3><p>Riwayat pengembalian buku.</p><b>${returns.length} transaksi</b><p><button class="btn btn-light" id="rReturns">Unduh CSV</button></p></div>
+ <div class="report-card"><h3>Laporan Denda</h3><p>Total denda yang belum dilunasi.</p><b>${rupiah(unpaid)}</b><p><button class="btn btn-light" id="rFines">Unduh CSV</button></p></div></div>
+ <div class="panel" style="margin-top:18px">
+  <div class="panel-head"><div><h3 style="margin:0">Laporan Transaksi Berdasarkan Periode</h3><p class="muted">Saring peminjaman atau pengembalian berdasarkan tanggal, status, dan kata kunci.</p></div></div>
+  <div class="modal-body">
+   <div class="form-grid">
+    <div class="field"><label>Jenis Transaksi</label><select id="periodType"><option value="loans">Peminjaman</option><option value="returns">Pengembalian</option></select></div>
+    <div class="field"><label id="periodStatusLabel">Status</label><select id="periodStatus"><option value="">Semua status</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="dikembalikan">Dikembalikan</option></select></div>
+    <div class="field"><label>Tanggal Mulai</label><input type="date" id="periodStart"></div>
+    <div class="field"><label>Tanggal Akhir</label><input type="date" id="periodEnd"></div>
+    <div class="field" style="grid-column:1/-1"><label>Pencarian</label><input id="periodSearch" placeholder="Cari kode transaksi, nama anggota, NPM, atau judul buku"></div>
+   </div>
+   <div class="toolbar" style="margin:12px 0"><button class="btn btn-light" id="periodReset">Atur Ulang</button><button class="btn btn-outline" id="periodExport">Ekspor Hasil Filter CSV</button><span class="muted" id="periodCount"></span></div>
+   <div class="reminder-stats" id="periodStats">
+    <div class="reminder-stat"><span>Total Transaksi</span><strong id="periodTotal">0</strong><small>Sesuai filter</small></div>
+    <div class="reminder-stat today"><span>Sudah Dikembalikan</span><strong id="periodReturned">0</strong><small>Transaksi selesai</small></div>
+    <div class="reminder-stat overdue"><span>Masih Dipinjam / Terlambat</span><strong id="periodActive">0</strong><small>Belum selesai</small></div>
+    <div class="reminder-stat soon"><span>Total Denda</span><strong id="periodFine">Rp0</strong><small>Dari transaksi terfilter</small></div>
+   </div>
+   <div class="table-wrap"><table><thead id="periodHead"></thead><tbody id="periodRows"></tbody></table></div>
+  </div>
+ </div>`;
  [["rBooks","books"],["rCopies","copies"],["rMembers","members"],["rLoans","loans"],["rReturns","returns"],["rFines","fines"]].forEach(([id,type])=>$("#"+id).onclick=()=>exportCSV(collections[type].title,({books,copies,members,loans,returns,fines})[type],collections[type].fields));
+ const fieldsFor=type=>type==="loans"?collections.loans.fields:collections.returns.fields;
+ const renderPeriod=()=>{
+  const type=$("#periodType").value, isLoan=type==="loans", dateKey=isLoan?"loanDate":"returnDate";
+  const all=isLoan?loans:returns, fields=fieldsFor(type), from=$("#periodStart").value, to=$("#periodEnd").value, status=$("#periodStatus").value, statusKey=isLoan?"status":"condition", q=$("#periodSearch").value.trim().toLowerCase();
+  const filtered=all.filter(r=>{
+   const d=toDateInput(r[dateKey]);
+   if(from&&(!d||d<from))return false;
+   if(to&&(!d||d>to))return false;
+   if(status&&String(r[statusKey]||"")!==status)return false;
+   if(q&&!([r.loanCode,r.returnCode,r.memberName,r.memberCode,r.bookTitle,r.inventoryCode].some(v=>String(v||"").toLowerCase().includes(q))))return false;
+   return true;
+  }).sort((a,b)=>String(b[dateKey]||"").localeCompare(String(a[dateKey]||"")));
+  const returned=isLoan?filtered.filter(r=>r.status==="dikembalikan").length:filtered.length;
+  const active=isLoan?filtered.filter(r=>r.status!=="dikembalikan").length:0;
+  const fine=filtered.reduce((s,r)=>s+Number(r.fineAmount||0),0);
+  $("#periodTotal").textContent=filtered.length;
+  $("#periodReturned").textContent=returned;
+  $("#periodActive").textContent=active;
+  $("#periodFine").textContent=rupiah(fine);
+  $("#periodCount").textContent=`Menampilkan ${filtered.length} dari ${all.length} transaksi`;
+  $("#periodHead").innerHTML=`<tr>${fields.map(f=>`<th>${esc(f[1])}</th>`).join("")}</tr>`;
+  $("#periodRows").innerHTML=filtered.length?filtered.map(r=>`<tr>${fields.map(f=>`<td>${f[0]==="status"||f[0]==="condition"?fmtStatus(r[f[0]]):esc(f[2]==="date"?dateText(r[f[0]]):r[f[0]]??"-")}</td>`).join("")}</tr>`).join(""):`<tr><td class="empty" colspan="${fields.length}">Tidak ada transaksi yang sesuai dengan filter.</td></tr>`;
+  $("#periodExport").onclick=()=>exportCSV(isLoan?"Laporan Peminjaman Per Periode":"Laporan Pengembalian Per Periode",filtered,fields);
+ };
+ const syncPeriodStatus=()=>{
+  const isLoan=$("#periodType").value==="loans", select=$("#periodStatus");
+  $("#periodStatusLabel").textContent=isLoan?"Status Peminjaman":"Kondisi Buku";
+  select.innerHTML=isLoan
+   ?'<option value="">Semua status</option><option value="dipinjam">Dipinjam</option><option value="terlambat">Terlambat</option><option value="dikembalikan">Dikembalikan</option>'
+   :'<option value="">Semua kondisi</option><option value="Baik">Baik</option><option value="Rusak Ringan">Rusak Ringan</option><option value="Rusak Berat">Rusak Berat</option><option value="Hilang">Hilang</option>';
+ };
+ $("#periodType").addEventListener("change",()=>{syncPeriodStatus();renderPeriod()});
+ ["periodStatus","periodStart","periodEnd","periodSearch"].forEach(id=>$("#"+id).addEventListener(id==="periodSearch"?"input":"change",renderPeriod));
+ $("#periodReset").onclick=()=>{$("#periodType").value="loans";syncPeriodStatus();$("#periodStatus").value="";$("#periodStart").value="";$("#periodEnd").value="";$("#periodSearch").value="";renderPeriod()};
+ renderPeriod();
 }
 function renderSettings(root){root.innerHTML=`<div class="page-heading"><div><h1>Pengaturan Sistem</h1><p>Informasi dan kebijakan dasar perpustakaan</p></div></div><div class="panel"><div class="panel-head"><div><h3>Identitas Perpustakaan</h3><p>Informasi yang ditampilkan pada aplikasi</p></div></div><div class="modal-body"><div class="form-grid"><div class="field"><label>Nama Perpustakaan</label><input value="Ruang Baca Fisika" disabled></div><div class="field"><label>Institusi</label><input value="FMIPA Universitas Lampung" disabled></div><div class="field"><label>Denda per Hari (Rp)</label><input value="${FINE_PER_DAY.toLocaleString("id-ID")}" disabled></div><div class="field"><label>Email Administrator</label><input value="${esc(activeUser?.email||"")}" disabled></div></div><div class="section-note">Konfigurasi Firebase dan daftar administrator berada pada bagian KONFIGURASI FIREBASE di dalam file index.html. Untuk mengubah kebijakan denda, ubah nilai FINE_PER_DAY pada script.</div></div></div><div class="panel"><div class="panel-head"><h3>Keamanan</h3></div><div class="modal-body"><p class="muted">Aplikasi menggunakan Firebase Authentication untuk login administrator. Batasi akses koleksi Firestore melalui Security Rules. Jangan mengandalkan pembatasan menu di browser sebagai satu-satunya lapisan keamanan.</p><button class="btn btn-outline" id="logoutSettings">Keluar dari akun</button></div></div>`;$("#logoutSettings").onclick=()=>$("#logoutBtn").click()}
 
